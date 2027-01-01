@@ -22,13 +22,14 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WS_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 TREE="${1:-$WS_ROOT}"
 
-PACKAGES=(easy-onvif easy-onvif-mcp)
+PACKAGES=(easy-onvif-node easy-onvif-web easy-onvif-mcp)
 
-# Each npm package is published straight from its owning Dart package
-# directory: one manifest per package, no staging tree.
+# easy-onvif-node and easy-onvif-web are staged from the easy_onvif_js build
+# tree exactly the way the release job does (npm cannot publish files outside
+# a package directory); easy-onvif-mcp publishes straight from its directory.
 pkg_dir() {
   case "$1" in
-    easy-onvif) echo "$TREE/packages/easy_onvif_js" ;;
+    easy-onvif-node|easy-onvif-web) echo "$STAGED/$1" ;;
     easy-onvif-mcp) echo "$TREE/packages/easy_onvif_mcp" ;;
   esac
 }
@@ -96,6 +97,10 @@ registry=$REGISTRY
 //127.0.0.1:$PORT/:_authToken=$TOKEN
 NPMRC
 
+STAGED="$WORK/npm-legacy"
+echo "==> staging easy-onvif-node and easy-onvif-web"
+bash "$TREE/packages/easy_onvif_js/tool/stage_legacy_npm.sh" "$STAGED"
+
 for PKG in "${PACKAGES[@]}"; do
   echo "==> publishing $PKG (rehearsal only, local registry)"
   (cd "$(pkg_dir "$PKG")" && npm --userconfig "$WORK/npmrc" publish --registry "$REGISTRY" >"$WORK/publish-$PKG.log" 2>&1) \
@@ -122,7 +127,7 @@ const check = (label, ok, detail = '') => {
 
 // 1. Every package must ship the files its package.json promises. A missing
 //    LICENSE here means it was declared in `files` but does not exist on disk.
-for (const name of ['easy-onvif', 'easy-onvif-mcp']) {
+for (const name of ['easy-onvif-node', 'easy-onvif-web', 'easy-onvif-mcp']) {
   const dir = pkg(name);
   check(`${name}: installed`, existsSync(join(dir, 'package.json')));
   for (const required of ['package.json', 'README.md', 'LICENSE']) {
@@ -166,22 +171,22 @@ if (init && list) {
 
 // 3. The node library bundle must load from its installed location.
 try {
-  const entry = await import('file://' + join(pkg('easy-onvif'), 'src', 'node', 'index.mjs'));
+  const entry = await import('file://' + join(pkg('easy-onvif-node'), 'src', 'node', 'index.mjs'));
   const api = await entry.loadEasyOnvif();
-  check('easy-onvif/node loads and exposes its API', typeof api.connect === 'function' && typeof api.probe === 'function',
+  check('easy-onvif-node loads and exposes its API', typeof api.connect === 'function' && typeof api.probe === 'function',
     Object.keys(api).length + ' methods');
 } catch (e) {
-  check('easy-onvif/node loads and exposes its API', false, String(e).slice(0, 200));
+  check('easy-onvif-node loads and exposes its API', false, String(e).slice(0, 200));
 }
 
-// 4. The browser subpath must resolve to its own loader with its own surface
-//    (no probe): consolidating the runtimes must not silently re-expose UDP
-//    discovery where a browser cannot do it.
+// 4. The browser package must expose its own loader (no probe): sharing one
+//    build tree must not silently re-expose UDP discovery where a browser
+//    cannot do it.
 try {
-  const entry = await import('file://' + join(pkg('easy-onvif'), 'src', 'web', 'index.mjs'));
-  check('easy-onvif/web exposes its loader', typeof entry.loadEasyOnvif === 'function');
+  const entry = await import('file://' + join(pkg('easy-onvif-web'), 'src', 'web', 'index.mjs'));
+  check('easy-onvif-web exposes its loader', typeof entry.loadEasyOnvif === 'function');
 } catch (e) {
-  check('easy-onvif/web exposes its loader', false, String(e).slice(0, 200));
+  check('easy-onvif-web exposes its loader', false, String(e).slice(0, 200));
 }
 
 if (failures.length) {

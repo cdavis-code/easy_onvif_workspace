@@ -6,7 +6,7 @@
 
 This is the repository for the ONVIF Dart stack: the core client library, a CLI, an
 MCP server, a JavaScript/WASM interop layer, and a Flutter device simulator. From
-them we publish Dart packages, two npm packages (`easy-onvif`, `easy-onvif-mcp`),
+them we publish Dart packages, npm packages (`easy-onvif-node`, `easy-onvif-web`, `easy-onvif-mcp`),
 and native binaries distributed through a Homebrew tap.
 
 ## Dart packages
@@ -17,7 +17,7 @@ and native binaries distributed through a Homebrew tap.
 
 **[easy_onvif_mcp](https://github.com/cdavis-code/easy_onvif_workspace/tree/main/packages/easy_onvif_mcp)** - An MCP (Model Context Protocol) stdio server exposing device, media, PTZ, imaging, recording and discovery tools, so a model can drive a camera directly.
 
-**[easy_onvif_js](https://github.com/cdavis-code/easy_onvif_workspace/tree/main/packages/easy_onvif_js)** - JavaScript / WASM interop layer for `easy_onvif`. Not published to pub.dev; it owns the `easy-onvif` npm package, emitting the Node runtime via `dart compile js` and the browser runtime via `dart compile wasm`, using `dart:js_interop` for Node-specific transports (`node:dgram` for WS-Discovery).
+**[easy_onvif_js](https://github.com/cdavis-code/easy_onvif_workspace/tree/main/packages/easy_onvif_js)** - JavaScript / WASM interop layer for `easy_onvif`. Not published to pub.dev; it owns the `easy-onvif-node` and `easy-onvif-web` npm packages, emitting the Node runtime via `dart compile js` and the browser runtime via `dart compile wasm`, using `dart:js_interop` for Node-specific transports (`node:dgram` for WS-Discovery).
 
 **[easy_onvif_server](https://github.com/cdavis-code/easy_onvif_workspace/tree/main/packages/easy_onvif_server)** - A Flutter application that acts as an ONVIF *device* (camera/NVR simulator), serving the SOAP API the client consumes and exposing the host camera, microphone and hardware. Used for development and integration testing.
 
@@ -25,15 +25,15 @@ and native binaries distributed through a Homebrew tap.
 
 | npm package | Target | WS-Discovery | Notes |
 | --- | --- | --- | --- |
-| [`easy-onvif`](https://www.npmjs.com/package/easy-onvif) | Node.js &ge; 20 (`easy-onvif/node`) and browsers — WasmGC: Chromium 119+, Firefox 120+, Safari 18.2+ (`easy-onvif/web`) | Node ✅ via `node:dgram`; browser ❌ rejects with `UnsupportedError` | One package, two runtimes behind conditional `exports`. Browser SOAP needs a CORS-friendly proxy in front of the camera. |
+| [`easy-onvif-node`](https://www.npmjs.com/package/easy-onvif-node) | Node.js &ge; 20 | ✅ via `node:dgram` | dart2js bundle. CLI / server workloads. |
+| [`easy-onvif-web`](https://www.npmjs.com/package/easy-onvif-web) | Browsers — WasmGC: Chromium 119+, Firefox 120+, Safari 18.2+ | ❌ rejects with `UnsupportedError` | dart2wasm bundle; SOAP-over-`fetch` only, so the camera needs a CORS-friendly proxy in front. |
 | [`easy-onvif-mcp`](https://www.npmjs.com/package/easy-onvif-mcp) | Node.js &ge; 20 (stdio MCP server) | ✅ | `npx -y easy-onvif-mcp`. See [easy_onvif_mcp](https://pub.dev/packages/easy_onvif_mcp). |
 
-Both entry points expose the same `loadEasyOnvif()` API and ship full TypeScript declarations. Import the explicit `easy-onvif/node` or `easy-onvif/web` subpath (or the root, which resolves per-platform) rather than relying on a bundler's condition handling.
+Both runtimes expose the same `loadEasyOnvif()` API and ship full TypeScript declarations.
 
-> **Migration:** `easy-onvif` replaces the former `easy-onvif-node` and
-> `easy-onvif-web` packages. Change `from 'easy-onvif-node'` to
-> `from 'easy-onvif/node'` and `from 'easy-onvif-web'` to `from 'easy-onvif/web'`;
-> the runtime behavior and Node &ge; 25 `loadEasyOnvif()` caveats are unchanged.
+> **Coming:** a consolidated `easy-onvif` package (one install, `easy-onvif/node` and
+> `easy-onvif/web` subpaths) is assembled from the same build tree in
+> `packages/easy_onvif_js`; it publishes once it has its first manual release.
 
 ## Homebrew
 

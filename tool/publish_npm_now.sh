@@ -9,8 +9,8 @@
 #   melos run publish:npm -- --dry-run # build, then show what would ship
 #
 # Publishing a brand-new package name cannot be done from a CI automation
-# token, so the first release of a name has to come from an interactive
-# `npm login` session like this one.
+# token, so the first release of a name (e.g. the consolidated `easy-onvif`)
+# has to come from an interactive `npm login` session like this one.
 
 set -euo pipefail
 
@@ -31,14 +31,20 @@ echo "==> publishing as '$USER'"
 echo "==> rebuilding npm packages"
 melos run build:npm
 
-for DIR in packages/easy_onvif_js packages/easy_onvif_mcp; do
-  echo "==> $DIR"
+echo "==> staging easy-onvif-node and easy-onvif-web"
+STAGE="$(mktemp -d)"
+trap 'rm -rf "$STAGE"' EXIT
+bash packages/easy_onvif_js/tool/stage_legacy_npm.sh "$STAGE"
+
+for DIR in "$STAGE/easy-onvif-node" "$STAGE/easy-onvif-web" packages/easy_onvif_mcp; do
+  NAME="$(cd "$DIR" && node -p "require('./package.json').name")"
+  VERSION="$(cd "$DIR" && node -p "require('./package.json').version")"
+  echo "==> $DIR ($NAME@$VERSION)"
   if [ "$DRY_RUN" = "--dry-run" ]; then
     (cd "$DIR" && npm publish --dry-run 2>&1 | tail -4)
   else
     (cd "$DIR" && npm publish)
-    VERSION=$(node -p "require('./$DIR/package.json').version")
-    echo "    published $(basename "$DIR")@$VERSION"
+    echo "    published $NAME@$VERSION"
   fi
 done
 

@@ -194,13 +194,22 @@ jobs:
       - name: Publish, install and run against an ephemeral registry
         run: bash tool/rehearse_npm_publish.sh "$GITHUB_WORKSPACE"
 
+  # Publishes the two long-lived npm package names from the single
+  # easy_onvif_js build tree. The consolidated `easy-onvif` manifest in
+  # packages/easy_onvif_js is still staged for a future release: npm only lets
+  # trusted publishing update package names that already exist on the
+  # registry, so `easy-onvif` needs one manual `npm publish` from an npm login
+  # before CI can take it over - until then CI ships easy-onvif-node and
+  # easy-onvif-web, assembled by tool/stage_legacy_npm.sh.
   publish-easy-onvif:
-    name: Publish easy-onvif
+    name: Publish easy-onvif-node and easy-onvif-web
     needs: [build, build-npm, publish-rehearsal]
     if: startsWith(github.ref, 'refs/tags/easy_onvif_js-v')
     runs-on: ubuntu-latest
 
     steps:
+      - uses: actions/checkout@v6
+
       - uses: actions/download-artifact@v4
         with:
           name: npm-packages
@@ -226,8 +235,18 @@ jobs:
             exit 1
           fi
 
-      - name: Publish to npm
+      - name: Stage the published package names
         working-directory: packages/easy_onvif_js
+        run: bash tool/stage_legacy_npm.sh "$RUNNER_TEMP/npm-legacy"
+
+      - name: Publish easy-onvif-node
+        working-directory: ${{ runner.temp }}/npm-legacy/easy-onvif-node
+        run: npm publish --access=public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+      - name: Publish easy-onvif-web
+        working-directory: ${{ runner.temp }}/npm-legacy/easy-onvif-web
         run: npm publish --access=public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

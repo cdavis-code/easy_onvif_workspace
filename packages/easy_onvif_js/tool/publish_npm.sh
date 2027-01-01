@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Release the `easy-onvif` npm package (Node.js + browser runtimes).
+# Release the npm runtimes of easy_onvif_js (`easy-onvif-node`, `easy-onvif-web`).
 #
 # Usage (from anywhere in the repo):
 #   bash packages/easy_onvif_js/tool/publish_npm.sh patch
 #   bash packages/easy_onvif_js/tool/publish_npm.sh 3.2.1
 #
-# Both runtimes are built from this one Dart package and ship as one npm
-# package, so they share a version and a single `easy_onvif_js-v*` tag. The tag
-# is what the CI workflow publishes on — nothing reaches npm until you push
-# tags.
+# Both runtimes are built from this one Dart package and CI stages them into
+# the long-lived package names (`tool/stage_legacy_npm.sh`), so they share a
+# version and a single `easy_onvif_js-v*` tag. The tag is what the CI workflow
+# publishes on — nothing reaches npm until you push tags.
 
 set -euo pipefail
 
@@ -48,9 +48,7 @@ git tag -a "easy_onvif_js-v$NEW_VERSION" \
   -m "Release easy-onvif v$NEW_VERSION"
 
 echo ""
-echo "==> ready. To publish:"
+echo "==> ready. To publish (CI stages easy-onvif-node and easy-onvif-web and"
+echo "    ships them with the NPM_TOKEN secret):"
 echo "    git push origin main --tags"
 echo ""
-echo "Or publish locally instead (a brand-new npm name cannot be created by a"
-echo "restricted CI token, so the first release must come from an npm login):"
-echo "    cd packages/easy_onvif_js && npm publish --access=public"

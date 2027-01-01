@@ -4,18 +4,18 @@ This file provides guidance to Qoder (qoder.com) when working with code in this 
 
 ## Repository overview
 
-Dart monorepo implementing an ONVIF client for IP cameras / NVRs, orchestrated with [Melos](https://melos.invertase.dev/). It publishes Dart packages, two npm packages compiled from Dart, and (via GitHub Release binaries) Homebrew formulas.
+Dart monorepo implementing an ONVIF client for IP cameras / NVRs, orchestrated with [Melos](https://melos.invertase.dev/). It publishes Dart packages, npm packages compiled from Dart, and (via GitHub Release binaries) Homebrew formulas.
 
 | Path | What it is | Published |
 | --- | --- | --- |
 | `packages/easy_onvif` | Core ONVIF client library (SOAP over HTTP via Dio). Node host bindings are exported from `package:easy_onvif/node.dart` | pub.dev |
 | `packages/easy_onvif_cli` | `onvif` command-line executable wrapping the core lib | pub.dev + Homebrew |
-| `packages/easy_onvif_js` | JS/WASM interop layer. Owns the single `easy-onvif` npm package (Node + browser runtimes) via `package.json`, `src/`, `dist/`, `test/` | **no** pub (`publish_to: none`); npm |
+| `packages/easy_onvif_js` | JS/WASM interop layer. Build tree (`package.json`, `src/`, `dist/`, `test/`); CI stages it into the published `easy-onvif-node` and `easy-onvif-web` npm packages via `tool/stage_legacy_npm.sh` (the consolidated `easy-onvif` manifest awaits its manual first publish) | **no** pub (`publish_to: none`); npm |
 | `packages/easy_onvif_mcp` | MCP stdio server; tools generated from `@Tool` annotations via `easy_api_generator`. Owns the `easy-onvif-mcp` npm artifact (`package.json`, `bin/easy-onvif-mcp.js`, `dist/`) | pub.dev + npm + Homebrew |
 | `packages/easy_onvif_server` | Flutter ONVIF device *simulator* (was root `server/`). Not a Dart workspace member — its `flutter_test` pins a `test_api` incompatible with the workspace | **no** (app) |
 | `homebrew/` | Formula templates for the native CLI and MCP binaries | via tap `cdavis-code/homebrew-easy-onvif` |
 
-`easy_onvif` and `easy_onvif_cli` are version-locked together (currently both `3.1.6`).
+`easy_onvif` and `easy_onvif_cli` are version-locked together (currently both `3.3.0`).
 
 ## Workspace setup
 
@@ -44,10 +44,10 @@ melos run build:npm:library    # dart2js + dart2wasm -> packages/easy_onvif_js/d
 melos run build:npm:mcp        # dart2js -> packages/easy_onvif_mcp/dist/
 melos run test:npm:library     # node loader smoke + web artifact/export-map check
 melos run test:npm:mcp         # real MCP initialize + tools/list handshake
-melos run pack:npm:library     # npm pack --dry-run for the `easy-onvif` package
+melos run pack:npm:library     # npm pack --dry-run for the easy_onvif_js npm package
 melos run pack:npm:mcp         # bin-wiring check + npm pack --dry-run
 
-melos run release:npm          # bump/build/commit/tag the easy-onvif npm package
+melos run release:npm          # bump/build/commit/tag the easy-onvif-node + easy-onvif-web release
 melos run release:npm:mcp      # bump/build/commit/tag the easy-onvif-mcp npm package
 melos run publish:npm          # publish both npm packages now, from the working tree
 ```
@@ -101,7 +101,7 @@ dart run bin/onvif.dart <command>      # e.g. ptz, media1, device-management, pr
 
 ### JS interop layer (`packages/easy_onvif_js`)
 
-- **Two entry points, one npm package:** `lib/entry/node.dart` (compiled with `dart compile js`) and `lib/entry/web.dart` (compiled with `dart compile wasm`). Running a compiled bundle stashes a single API object on `globalThis.EasyOnvif` via `createJSInteropWrapper` on an `@JSExport()` class. Both ship as one `easy-onvif` package with conditional `exports` plus explicit `./node` and `./web` subpaths.
+- **Two entry points, one build tree:** `lib/entry/node.dart` (compiled with `dart compile js`) and `lib/entry/web.dart` (compiled with `dart compile wasm`). Running a compiled bundle stashes a single API object on `globalThis.EasyOnvif` via `createJSInteropWrapper` on an `@JSExport()` class. CI stages the one tree into the published `easy-onvif-node` / `easy-onvif-web` packages (`tool/stage_legacy_npm.sh`); the consolidated `easy-onvif` manifest (one install, `./node` + `./web` subpaths) publishes once it gets its first manual release.
 - **Handle registry:** `OnvifApiCore` (`lib/src/api/onvif_api_core.dart`) keeps live `Onvif` instances in a map keyed by opaque integer handles (`registerHandle` / `_requireHandle`). JS callers receive a handle from `connect()` and pass it back to every subsequent method — Dart objects are never passed to JS directly.
 - **JSON marshalling:** `_deepJsonify` / `_sanitize` recursively walk Dart model graphs calling `toJson()` before `jsify()`, because `jsify()` does not recurse into opaque Dart objects. They also strip `@`-prefixed XML attribute markers and namespaced keys.
 - **Node vs Web:** `NodeOnvifApi` adds `probe()` (WS-Discovery via `node:dgram` through `NodeMulticastProbe`) and overrides `connect()` to inject `NodeFetchAdapter` (Dio over Node's `fetch`, since `XMLHttpRequest` is unavailable in Node). `WebOnvifApi` has no discovery — it throws `UnsupportedError`. Those Node transports now live in the core package (`lib/src/platform/node/`, exported from `package:easy_onvif/node.dart`) so both `easy_onvif_js` and `easy_onvif_mcp` share one copy.
