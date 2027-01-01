@@ -7,12 +7,25 @@ name: Publish to pub.dev
 #   - "Automated publishing" enabled with this repository
 #     (cdavis-code/easy_onvif_workspace) and a tag pattern that contains
 #     {{version}}; both 'v{{version}}' and '{{version}}' work with the trigger
-#     below. Only a tag push matching it may publish - a workflow_dispatch run
-#     can never authenticate, which makes dispatch useless as a check.
+#     below. Only a tag push matching it may publish: a workflow_dispatch run
+#     has OIDC ref claim 'refs/heads/main', which matches no tag pattern, so
+#     its validate/package jobs are the only usable part.
 #   - No environment name, unless the job is given the same one.
 #
 # `easy_onvif` and `easy_onvif_cli` are version-locked, so one tag legitimately
-# matches more than one package; every match is published.
+# matches more than one package; every match is published. `detect` skips
+# versions already on pub.dev, so re-running a tag (after fixing one failed
+# matrix leg) is idempotent.
+#
+# This pipeline is inlined rather than calling the reusable
+# dart-lang/setup-dart/.github/workflows/publish.yml: that workflow uploads its
+# archive under the fixed name 'package-archive' with overwrite: true, so when
+# a tag matched two packages the second upload replaced the first and both
+# publish jobs shipped the same archive (v3.3.0: easy_onvif_cli landed,
+# easy_onvif failed with 'already exists'). Per-package artifact names fix it.
+# The OIDC magic lives in dart-lang/setup-dart itself: in a job holding
+# `id-token: write` it mints a short-lived pub.dev token and registers it as
+# PUB_TOKEN, which `dart pub publish` picks up.
 #
 # npm artifacts publish from a different tag scheme (see dart.yml).
 
@@ -65,13 +78,21 @@ jobs:
             # A manual dispatch publishes the chosen package as-is; a tag push
             # must name a version some package actually declares.
             if [ -n "$SELECTED" ] || [ "$TAG_VERSION" = "$PKG_VERSION" ]; then
+              # Re-running a tag must not attempt a version that already
+              # landed on pub.dev (a 404 means never published - proceed).
+              if curl -fsS --max-time 20 "https://pub.dev/api/packages/$PKG" \
+                | jq -e --arg v "$PKG_VERSION" \
+                  'any(.versions[]; .version == $v)' >/dev/null 2>&1; then
+                echo "    already published on pub.dev - skipping"
+                continue
+              fi
               MATCHES="$(jq -c --arg name "$PKG" --arg dir "packages/$PKG" \
                 '. + [{name: $name, dir: $dir}]' <<< "$MATCHES")"
             fi
           done
 
           if [ "$MATCHES" = '[]' ]; then
-            echo "::error::No package declares version $TAG_VERSION"
+            echo "::error::Nothing to publish: no package declares version $TAG_VERSION, or it is already on pub.dev"
             echo "Checked: easy_onvif, easy_onvif_cli, easy_onvif_mcp"
             exit 1
           fi
@@ -79,19 +100,62 @@ jobs:
           echo "packages=$MATCHES" >> "$GITHUB_OUTPUT"
           echo "Publishing: $(jq -c 'map(.name)' <<< "$MATCHES")"
 
-  publish:
-    name: Publish ${{ matrix.package.name }}
+  package:
+    name: Package ${{ matrix.package.name }}
     needs: detect
-    # Official OIDC path: the reusable workflow validates the package, builds an
-    # archive, then publishes it with `dart pub publish --from-archive` inside a
-    # job holding id-token: write. Publishing directly instead made the CLI fall
-    # back to interactive browser auth, so keep the documented mechanism.
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJson(needs.detect.outputs.packages) }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Set up Dart
+        uses: dart-lang/setup-dart@v1
+
+      - name: Install dependencies
+        working-directory: ${{ matrix.package.dir }}
+        run: dart pub get
+
+      - name: Publish - dry run
+        working-directory: ${{ matrix.package.dir }}
+        run: dart pub publish --dry-run
+
+      - name: Build package archive
+        working-directory: ${{ matrix.package.dir }}
+        run: |
+          dart pub publish --to-archive="$RUNNER_TEMP/package.tar.gz" \
+            --skip-validation
+
+      - name: Upload package archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: package-archive-${{ matrix.package.name }}
+          path: ${{ runner.temp }}/package.tar.gz
+          if-no-files-found: error
+
+  publish:
+    name: Publish ${{ matrix.package.name }} to pub.dev
+    needs: [detect, package]
     permissions:
       id-token: write # Required for OIDC token minting
     strategy:
       fail-fast: false
       matrix:
         package: ${{ fromJson(needs.detect.outputs.packages) }}
-    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
-    with:
-      working-directory: ${{ matrix.package.dir }}
+    runs-on: ubuntu-latest
+    steps:
+      # setup-dart sees id-token: write, mints a short-lived pub.dev token from
+      # the GitHub OIDC token and registers it as PUB_TOKEN.
+      - name: Set up Dart
+        uses: dart-lang/setup-dart@v1
+
+      - name: Download package archive
+        uses: actions/download-artifact@v4
+        with:
+          name: package-archive-${{ matrix.package.name }}
+          path: ${{ runner.temp }}/
+
+      - name: Publish to pub.dev
+        run: dart pub publish --from-archive="$RUNNER_TEMP/package.tar.gz" --force
