@@ -56,9 +56,8 @@ class Recordings extends Operation {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return CreateRecordingResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).token;
+    return CreateRecordingResponse.fromJson(responseEnvelope.body.response!)
+        .token;
   }
 
   /// CreateRecordingJob shall create a new recording job.
@@ -160,9 +159,8 @@ class Recordings extends Operation {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return GetRecordingOptionsResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).options;
+    return GetRecordingOptionsResponse.fromJson(responseEnvelope.body.response!)
+        .options;
   }
 
   /// GetRecordings shall return a description of all the recordings in the
@@ -182,9 +180,8 @@ class Recordings extends Operation {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return GetRecordingsResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).recordingItems;
+    return GetRecordingsResponse.fromJson(responseEnvelope.body.response!)
+        .recordingItems;
   }
 
   /// GetRecordingJobs shall return a list of all the recording jobs in the
@@ -203,9 +200,8 @@ class Recordings extends Operation {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return GetRecordingJobsResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).jobItems;
+    return GetRecordingJobsResponse.fromJson(responseEnvelope.body.response!)
+        .jobItems;
   }
 
   /// GetRecordingJobState returns the state of a recording job. It includes an

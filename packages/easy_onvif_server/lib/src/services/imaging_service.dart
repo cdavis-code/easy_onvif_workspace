@@ -81,7 +81,7 @@ class ImagingService implements OnvifService {
     });
   }
 
-  void _writePreset(XmlBuilder b, ImagingPreset preset) {
+  void _writePreset(XmlNodeBuilder b, ImagingPreset preset) {
     b.element(
       'Preset',
       namespaceUri: Xmlns.timg,
@@ -140,7 +140,11 @@ class ImagingService implements OnvifService {
     state.currentImagingPreset = presetToken;
 
     return SoapEnvelopeBuilder.response((b) {
-      b.element('SetCurrentPresetResponse', namespaceUri: Xmlns.timg, nest: () {});
+      b.element(
+        'SetCurrentPresetResponse',
+        namespaceUri: Xmlns.timg,
+        nest: () {},
+      );
     });
   }
 

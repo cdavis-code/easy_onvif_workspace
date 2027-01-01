@@ -10,7 +10,7 @@ import 'package:xml/xml.dart';
 /// prefixes used by the reference fixtures in `packages/easy_onvif/test/xml/`.
 class SoapEnvelopeBuilder {
   /// Namespace declarations for every envelope, keyed by prefix as required
-  /// by `XmlBuilder.element`'s `namespaceUris` parameter.
+  /// by `XmlNodeBuilder.element`'s `namespaceUris` parameter.
   static const Map<String, String> _namespaceUris = {
     'env': Xmlns.s,
     'tt': Xmlns.tt,
@@ -25,10 +25,10 @@ class SoapEnvelopeBuilder {
     'ter': Xmlns.ter,
   };
 
-  /// Wraps a response body (written by [body] into the shared [XmlBuilder]) in
+  /// Wraps a response body (written by [body] into the shared [XmlNodeBuilder]) in
   /// a standard `env:Envelope > env:Body` and returns the serialized XML.
-  static String response(void Function(XmlBuilder builder) body) {
-    final builder = XmlBuilder();
+  static String response(void Function(XmlNodeBuilder builder) body) {
+    final builder = XmlNodeBuilder();
 
     builder.declaration(encoding: 'UTF-8');
 
@@ -59,7 +59,7 @@ class SoapEnvelopeBuilder {
     required String reason,
     String topCode = 'env:Sender',
   }) {
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
 
     builder.declaration(encoding: 'UTF-8');
 

@@ -105,7 +105,7 @@ class WsDiscoveryServer with UiLoggy {
     final host = _resolvedHost ?? '127.0.0.1';
     final xAddr = config.deviceServiceUrl(host);
 
-    final builder = XmlBuilder();
+    final builder = XmlNodeBuilder();
 
     builder.declaration(encoding: 'UTF-8');
 
@@ -159,8 +159,7 @@ class WsDiscoveryServer with UiLoggy {
                       nest: () {
                         builder.element(
                           'Address',
-                          namespaceUri:
-                              'http://schemas.xmlsoap.org/ws/2004/08/addressing',
+                          namespaceUri: 'http://schemas.xmlsoap.org/ws/2004/08/addressing',
                           nest: 'urn:uuid:${config.endpointUuid}',
                         );
                       },

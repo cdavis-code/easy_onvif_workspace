@@ -108,7 +108,11 @@ class SearchService implements OnvifService {
             'ResultList',
             namespaceUri: Xmlns.tse,
             nest: () {
-              b.element('SearchState', namespaceUri: Xmlns.tt, nest: 'Completed');
+              b.element(
+                'SearchState',
+                namespaceUri: Xmlns.tt,
+                nest: 'Completed',
+              );
 
               for (final token in tokens) {
                 final index = manager.recording(token);
@@ -209,7 +213,7 @@ class SearchService implements OnvifService {
 
   /// Writes the recording-information body (all `tt` children) from the real
   /// on-disk index: earliest/latest bounds come from the recorded segments.
-  void _writeRecordingInformation(XmlBuilder b, RecordingIndex index) {
+  void _writeRecordingInformation(XmlNodeBuilder b, RecordingIndex index) {
     final earliest = index.earliestUtc;
     final latest = index.latestUtc;
 

@@ -28,7 +28,7 @@ class PtzVector implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'PtzVector',
     String? namespace = Xmlns.tt,
   }) => builder.element(

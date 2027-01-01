@@ -4,7 +4,7 @@ description: Runnable examples for the easy_onvif_mcp MCP server.
 publish_to: none
 
 environment:
-  sdk: ^3.10.3
+  sdk: ^3.14.0
 
 dependencies:
   dart_mcp: ^0.5.1

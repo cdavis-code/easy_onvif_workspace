@@ -113,9 +113,8 @@ class ProbeMatch with UiLoggy {
   }
 
   static List<String> _listFromXmlJson(Map<String, dynamic> value) =>
-      OnvifUtil.stringMappedFromXml(
-        value,
-      ).split(RegExp([' ', ',', r'\r\\n'].map(RegExp.escape).join('|')));
+      OnvifUtil.stringMappedFromXml(value)
+          .split(RegExp([' ', ',', r'\r\\n'].map(RegExp.escape).join('|')));
 
   static List<String> _listFromJson(dynamic json) {
     if (json == null) {

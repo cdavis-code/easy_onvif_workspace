@@ -7,13 +7,14 @@ publish_to: "none"
 version: 1.0.1
 
 environment:
-  sdk: ">=3.7.0 <4.0.0"
+  sdk: ^3.14.0
 
 dependencies:
+  material_ui: ^1.14.0
   collection: ^1.19.1
   easy_onvif:
     path: ../
-  flutter_form_builder: ^10.0.0
+  flutter_form_builder: ^11.0.0
   form_builder_validators: ^11.0.0
   flutter_loggy: ^2.0.2
   flutter_solidart: ^2.7.0

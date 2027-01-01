@@ -7,7 +7,7 @@ import 'transport.dart';
 import 'xmlns.dart';
 
 class RecordingsRequest {
-  static XmlBuilder get builder => Transport.builder;
+  static XmlNodeBuilder get builder => Transport.builder;
 
   /// XML for the [createRecording]
   static XmlDocumentFragment createRecording(

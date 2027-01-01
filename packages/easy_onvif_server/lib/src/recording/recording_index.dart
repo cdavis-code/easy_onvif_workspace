@@ -62,7 +62,8 @@ class RecordingIndex {
   }) : segments = segments ?? [];
 
   /// The start of the earliest segment, or `null` when nothing was recorded.
-  DateTime? get earliestUtc => segments.isEmpty ? null : segments.first.startUtc;
+  DateTime? get earliestUtc =>
+      segments.isEmpty ? null : segments.first.startUtc;
 
   /// The end of the latest segment, or `null` when nothing was recorded.
   DateTime? get latestUtc => segments.isEmpty ? null : segments.last.endUtc;

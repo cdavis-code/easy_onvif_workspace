@@ -34,9 +34,9 @@ void main() {
         );
 
         expect(
-          GetCompatibleConfigurationsResponse.fromJson(
-            envelope.body.response!,
-          ).ptzConfigurations.isNotEmpty,
+          GetCompatibleConfigurationsResponse.fromJson(envelope.body.response!)
+              .ptzConfigurations
+              .isNotEmpty,
           true,
         );
       });
@@ -47,9 +47,9 @@ void main() {
         );
 
         expect(
-          GetConfigurationResponse.fromJson(
-            envelope.body.response!,
-          ).ptzConfiguration.useCount,
+          GetConfigurationResponse.fromJson(envelope.body.response!)
+              .ptzConfiguration
+              .useCount,
           2,
         );
       });
@@ -60,9 +60,10 @@ void main() {
         );
 
         expect(
-          GetConfigurationOptionsResponse.fromJson(
-            envelope.body.response!,
-          ).ptzConfigurationOptions.ptzTimeout.min,
+          GetConfigurationOptionsResponse.fromJson(envelope.body.response!)
+              .ptzConfigurationOptions
+              .ptzTimeout
+              .min,
           'PT1S',
         );
       });
@@ -73,9 +74,9 @@ void main() {
         );
 
         expect(
-          GetConfigurationsResponse.fromJson(
-            envelope.body.response!,
-          ).ptzConfigurations.isNotEmpty,
+          GetConfigurationsResponse.fromJson(envelope.body.response!)
+              .ptzConfigurations
+              .isNotEmpty,
           true,
         );
       });
@@ -97,9 +98,9 @@ void main() {
         );
 
         expect(
-          GetServiceCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities?.eFlip,
+          GetServiceCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              ?.eFlip,
           true,
         );
       });
@@ -175,9 +176,9 @@ void main() {
         );
 
         expect(
-          GetCompatibleConfigurationsResponse.fromJson(
-            envelope.body.response!,
-          ).ptzConfigurations.isNotEmpty,
+          GetCompatibleConfigurationsResponse.fromJson(envelope.body.response!)
+              .ptzConfigurations
+              .isNotEmpty,
           true,
         );
       });
@@ -188,9 +189,9 @@ void main() {
         );
 
         expect(
-          GetConfigurationResponse.fromJson(
-            envelope.body.response!,
-          ).ptzConfiguration.token,
+          GetConfigurationResponse.fromJson(envelope.body.response!)
+              .ptzConfiguration
+              .token,
           'PTZToken',
         );
       });
@@ -201,9 +202,10 @@ void main() {
         );
 
         expect(
-          GetConfigurationOptionsResponse.fromJson(
-            envelope.body.response!,
-          ).ptzConfigurationOptions.ptzTimeout.min,
+          GetConfigurationOptionsResponse.fromJson(envelope.body.response!)
+              .ptzConfigurationOptions
+              .ptzTimeout
+              .min,
           'PT1S',
         );
       });
@@ -214,9 +216,9 @@ void main() {
         );
 
         expect(
-          GetConfigurationsResponse.fromJson(
-            envelope.body.response!,
-          ).ptzConfigurations.isNotEmpty,
+          GetConfigurationsResponse.fromJson(envelope.body.response!)
+              .ptzConfigurations
+              .isNotEmpty,
           true,
         );
       });
@@ -227,9 +229,9 @@ void main() {
         );
 
         expect(
-          GetPresetsResponse.fromJson(
-            envelope.body.response!,
-          ).presets.isNotEmpty,
+          GetPresetsResponse.fromJson(envelope.body.response!)
+              .presets
+              .isNotEmpty,
           true,
         );
       });
@@ -240,9 +242,9 @@ void main() {
         );
 
         expect(
-          GetServiceCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities?.getCompatibleConfigurations,
+          GetServiceCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              ?.getCompatibleConfigurations,
           true,
         );
       });
@@ -359,9 +361,9 @@ void main() {
         );
 
         expect(
-          GetCompatibleConfigurationsResponse.fromJson(
-            envelope.body.response!,
-          ).ptzConfigurations.isNotEmpty,
+          GetCompatibleConfigurationsResponse.fromJson(envelope.body.response!)
+              .ptzConfigurations
+              .isNotEmpty,
           true,
         );
       });
@@ -372,9 +374,10 @@ void main() {
         );
 
         expect(
-          GetConfigurationOptionsResponse.fromJson(
-            envelope.body.response!,
-          ).ptzConfigurationOptions.ptzTimeout.min,
+          GetConfigurationOptionsResponse.fromJson(envelope.body.response!)
+              .ptzConfigurationOptions
+              .ptzTimeout
+              .min,
           'PT1S',
         );
       });
@@ -385,9 +388,9 @@ void main() {
         );
 
         expect(
-          GetConfigurationResponse.fromJson(
-            envelope.body.response!,
-          ).ptzConfiguration.token,
+          GetConfigurationResponse.fromJson(envelope.body.response!)
+              .ptzConfiguration
+              .token,
           'PTZConfigurationToken',
         );
       });
@@ -398,9 +401,9 @@ void main() {
         );
 
         expect(
-          GetConfigurationsResponse.fromJson(
-            envelope.body.response!,
-          ).ptzConfigurations.isNotEmpty,
+          GetConfigurationsResponse.fromJson(envelope.body.response!)
+              .ptzConfigurations
+              .isNotEmpty,
           true,
         );
       });
@@ -411,9 +414,9 @@ void main() {
         );
 
         expect(
-          GetPresetsResponse.fromJson(
-            envelope.body.response!,
-          ).presets.isNotEmpty,
+          GetPresetsResponse.fromJson(envelope.body.response!)
+              .presets
+              .isNotEmpty,
           true,
         );
       });
@@ -424,9 +427,9 @@ void main() {
         );
 
         expect(
-          GetServiceCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities?.getCompatibleConfigurations,
+          GetServiceCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              ?.getCompatibleConfigurations,
           false,
         );
       });
@@ -437,9 +440,10 @@ void main() {
         );
 
         expect(
-          GetStatusResponse.fromJson(
-            envelope.body.response!,
-          ).ptzStatus.moveStatus?.panTilt,
+          GetStatusResponse.fromJson(envelope.body.response!)
+              .ptzStatus
+              .moveStatus
+              ?.panTilt,
           'IDLE',
         );
       });
@@ -545,9 +549,9 @@ void main() {
         );
 
         expect(
-          GetCompatibleConfigurationsResponse.fromJson(
-            envelope.body.response!,
-          ).ptzConfigurations.isNotEmpty,
+          GetCompatibleConfigurationsResponse.fromJson(envelope.body.response!)
+              .ptzConfigurations
+              .isNotEmpty,
           true,
         );
       });
@@ -558,9 +562,10 @@ void main() {
         );
 
         expect(
-          GetConfigurationOptionsResponse.fromJson(
-            envelope.body.response!,
-          ).ptzConfigurationOptions.ptzTimeout.min,
+          GetConfigurationOptionsResponse.fromJson(envelope.body.response!)
+              .ptzConfigurationOptions
+              .ptzTimeout
+              .min,
           'PT1S',
         );
       });
@@ -571,9 +576,9 @@ void main() {
         );
 
         expect(
-          GetConfigurationResponse.fromJson(
-            envelope.body.response!,
-          ).ptzConfiguration.token,
+          GetConfigurationResponse.fromJson(envelope.body.response!)
+              .ptzConfiguration
+              .token,
           'ptz_node_config1',
         );
       });
@@ -584,9 +589,9 @@ void main() {
         );
 
         expect(
-          GetConfigurationsResponse.fromJson(
-            envelope.body.response!,
-          ).ptzConfigurations.isNotEmpty,
+          GetConfigurationsResponse.fromJson(envelope.body.response!)
+              .ptzConfigurations
+              .isNotEmpty,
           true,
         );
       });
@@ -597,9 +602,9 @@ void main() {
         );
 
         expect(
-          GetPresetsResponse.fromJson(
-            envelope.body.response!,
-          ).presets.isNotEmpty,
+          GetPresetsResponse.fromJson(envelope.body.response!)
+              .presets
+              .isNotEmpty,
           true,
         );
       });
@@ -610,9 +615,9 @@ void main() {
         );
 
         expect(
-          GetServiceCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities?.getCompatibleConfigurations,
+          GetServiceCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              ?.getCompatibleConfigurations,
           true,
         );
       });
@@ -623,9 +628,10 @@ void main() {
         );
 
         expect(
-          GetStatusResponse.fromJson(
-            envelope.body.response!,
-          ).ptzStatus.moveStatus?.panTilt,
+          GetStatusResponse.fromJson(envelope.body.response!)
+              .ptzStatus
+              .moveStatus
+              ?.panTilt,
           'IDLE',
         );
       });
@@ -738,9 +744,10 @@ void main() {
         );
 
         expect(
-          GetConfigurationOptionsResponse.fromJson(
-            envelope.body.response!,
-          ).ptzConfigurationOptions.ptzTimeout.min,
+          GetConfigurationOptionsResponse.fromJson(envelope.body.response!)
+              .ptzConfigurationOptions
+              .ptzTimeout
+              .min,
           'PT3S',
         );
       });
@@ -751,9 +758,9 @@ void main() {
         );
 
         expect(
-          GetConfigurationResponse.fromJson(
-            envelope.body.response!,
-          ).ptzConfiguration.token,
+          GetConfigurationResponse.fromJson(envelope.body.response!)
+              .ptzConfiguration
+              .token,
           'PTZCFG_CH0',
         );
       });
@@ -764,9 +771,9 @@ void main() {
         );
 
         expect(
-          GetConfigurationsResponse.fromJson(
-            envelope.body.response!,
-          ).ptzConfigurations.isNotEmpty,
+          GetConfigurationsResponse.fromJson(envelope.body.response!)
+              .ptzConfigurations
+              .isNotEmpty,
           true,
         );
       });
@@ -777,9 +784,9 @@ void main() {
         );
 
         expect(
-          GetPresetsResponse.fromJson(
-            envelope.body.response!,
-          ).presets.isNotEmpty,
+          GetPresetsResponse.fromJson(envelope.body.response!)
+              .presets
+              .isNotEmpty,
           true,
         );
       });
@@ -801,9 +808,11 @@ void main() {
         );
 
         expect(
-          GetStatusResponse.fromJson(
-            envelope.body.response!,
-          ).ptzStatus.position.panTilt?.y,
+          GetStatusResponse.fromJson(envelope.body.response!)
+              .ptzStatus
+              .position
+              .panTilt
+              ?.y,
           32768,
         );
       });

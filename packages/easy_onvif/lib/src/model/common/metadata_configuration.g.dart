@@ -11,9 +11,9 @@ MetadataConfiguration _$MetadataConfigurationFromJson(
 ) => MetadataConfiguration(
   token: json['@token'] as String,
   name: OnvifUtil.stringMappedFromXml(json['Name'] as Map<String, dynamic>),
-  useCount: OnvifUtil.intMappedFromXml(
-    json['UseCount'] as Map<String, dynamic>,
-  ),
+  useCount: json['UseCount'] == null
+      ? null
+      : OnvifUtil.intMappedFromXml(json['UseCount'] as Map<String, dynamic>),
   compressionType: json['CompressionType'] as String?,
   geoLocation: json['GeoLocation'] as bool?,
   shapePolygon: json['ShapePolygon'] as bool?,
@@ -29,9 +29,11 @@ MetadataConfiguration _$MetadataConfigurationFromJson(
   multicast: OnvifUtil.emptyOrMulticastConfiguration(
     json['Multicast'] as Map<String, dynamic>?,
   ),
-  sessionTimeout: OnvifUtil.stringMappedFromXml(
-    json['SessionTimeout'] as Map<String, dynamic>,
-  ),
+  sessionTimeout: json['SessionTimeout'] == null
+      ? null
+      : OnvifUtil.stringMappedFromXml(
+          json['SessionTimeout'] as Map<String, dynamic>,
+        ),
   analyticsEngineConfiguration:
       json['AnalyticsEngineConfiguration'] as Map<String, dynamic>?,
   extension: json['Extension'] as Map<String, dynamic>?,

@@ -35,7 +35,7 @@ class SourceToken implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'SourceToken',
     String? namespace = Xmlns.tt,
   }) => builder.element(
@@ -45,9 +45,8 @@ class SourceToken implements XmlSerializable {
 
       type?.buildXml(builder, tag: 'Type', namespace: Xmlns.tt);
 
-      ReferenceToken(
-        token,
-      ).buildXml(builder, tag: 'Token', namespace: Xmlns.tt);
+      ReferenceToken(token)
+          .buildXml(builder, tag: 'Token', namespace: Xmlns.tt);
     },
   );
 }

@@ -138,9 +138,8 @@ class Media2 extends Operation {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return GetProfilesResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).profiles;
+    return GetProfilesResponse.fromJson(responseEnvelope.body.response!)
+        .profiles;
   }
 
   /// Returns the capabilities of the media service. The result is returned in a

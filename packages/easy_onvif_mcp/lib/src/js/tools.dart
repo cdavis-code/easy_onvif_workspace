@@ -70,8 +70,7 @@ List<ToolDef> buildOnvifTools() => [
 
   ToolDef.noArgs(
     name: 'onvif_status',
-    description:
-        'Report whether a device is connected and which services were discovered.',
+    description: 'Report whether a device is connected and which services were discovered.',
     dispatch: (args) async {
       if (!EasyOnvifMcpServer.hasClient) return {'connected': false};
       final onvif = await EasyOnvifMcpServer.ensureConnected();
@@ -342,8 +341,7 @@ List<ToolDef> buildOnvifTools() => [
 
   ToolDef(
     name: 'onvif_ptz_set_preset',
-    description:
-        'Save the current camera position as a preset. Returns the preset token.',
+    description: 'Save the current camera position as a preset. Returns the preset token.',
     inputSchema: ObjectSchema(
       properties: {
         'profile_token': Schema.string(description: 'Media profile token.'),

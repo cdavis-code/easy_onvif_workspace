@@ -16,7 +16,7 @@ class ReferenceToken implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'ProfileToken',
     String? namespace,
   }) => builder.element(

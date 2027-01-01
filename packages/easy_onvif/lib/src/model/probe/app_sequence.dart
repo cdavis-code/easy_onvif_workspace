@@ -27,7 +27,7 @@ class AppSequence implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'AppSequence',
     String? namespace,
   }) => builder.element(

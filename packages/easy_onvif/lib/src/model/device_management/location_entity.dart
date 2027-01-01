@@ -69,7 +69,7 @@ class LocationEntity implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'Location',
     String? namespace,
   }) => builder.element(

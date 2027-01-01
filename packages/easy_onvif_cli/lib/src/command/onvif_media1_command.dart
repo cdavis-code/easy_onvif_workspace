@@ -104,14 +104,12 @@ class OnvifGetMetadataConfigurations1MediaCommand extends OnvifHelperCommand {
       ..addOption(
         'configuration-token',
         valueHelp: 'string',
-        help:
-            'Optional metadata configuration token that specifies an existing configuration that the options are intended for.',
+        help: 'Optional metadata configuration token that specifies an existing configuration that the options are intended for.',
       )
       ..addOption(
         'profile-token',
         valueHelp: 'string',
-        help:
-            'Optional ProfileToken that specifies an existing media profile that the options shall be compatible with.',
+        help: 'Optional ProfileToken that specifies an existing media profile that the options shall be compatible with.',
       );
   }
   @override
@@ -243,8 +241,7 @@ class OnvifGetSnapshotUri1MediaCommand extends OnvifHelperCommand {
       abbr: 't',
       valueHelp: 'token',
       mandatory: true,
-      help:
-          'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
+      help: 'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
     );
   }
 
@@ -300,8 +297,7 @@ class OnvifGetStreamUri1MediaCommand extends OnvifHelperCommand {
         abbr: 't',
         valueHelp: 'token',
         mandatory: true,
-        help:
-            'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
+        help: 'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
       )
       ..addOption(
         'stream-setup-stream',
@@ -318,8 +314,7 @@ class OnvifGetStreamUri1MediaCommand extends OnvifHelperCommand {
         defaultsTo: 'RTSP',
         valueHelp: 'transport protocol',
         allowed: ['UDP', 'TCP', 'RTSP', 'HTTP'],
-        help:
-            'Defines the network protocol for streaming, either UDP=RTP/UDP, RTSP=RTP/RTSP/TCP or HTTP=RTP/RTSP/HTTP/TCP',
+        help: 'Defines the network protocol for streaming, either UDP=RTP/UDP, RTSP=RTP/RTSP/TCP or HTTP=RTP/RTSP/HTTP/TCP',
       );
   }
 
@@ -388,8 +383,7 @@ class OnvifStartMulticastStreaming1MediaCommand extends OnvifHelperCommand {
       abbr: 't',
       valueHelp: 'token',
       mandatory: true,
-      help:
-          'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
+      help: 'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
     );
   }
 
@@ -420,8 +414,7 @@ class OnvifStopMulticastStreaming1MediaCommand extends OnvifHelperCommand {
       abbr: 't',
       valueHelp: 'token',
       mandatory: true,
-      help:
-          'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
+      help: 'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
     );
   }
 

@@ -38,9 +38,8 @@ class Media1 extends Operation {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return GetAudioSourcesResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).audioSources;
+    return GetAudioSourcesResponse.fromJson(responseEnvelope.body.response!)
+        .audioSources;
   }
 
   /// The GetMetadataConfiguration command fetches the metadata configuration if
@@ -142,9 +141,8 @@ class Media1 extends Operation {
       );
     }
 
-    return GetProfilesResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).profiles;
+    return GetProfilesResponse.fromJson(responseEnvelope.body.response!)
+        .profiles;
   }
 
   /// Returns the capabilities of the media1 service. The result is returned in a
@@ -192,9 +190,8 @@ class Media1 extends Operation {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return GetSnapshotUriResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).mediaUri;
+    return GetSnapshotUriResponse.fromJson(responseEnvelope.body.response!)
+        .mediaUri;
   }
 
   /// This operation requests a [Uri] that can be used to initiate a live media1
@@ -241,9 +238,8 @@ class Media1 extends Operation {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return GetStreamUriResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).mediaUri;
+    return GetStreamUriResponse.fromJson(responseEnvelope.body.response!)
+        .mediaUri;
   }
 
   /// This command lists all available physical video inputs of the device.
@@ -261,9 +257,8 @@ class Media1 extends Operation {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return GetVideoSourcesResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).videoSources;
+    return GetVideoSourcesResponse.fromJson(responseEnvelope.body.response!)
+        .videoSources;
   }
 
   /// This command starts multicast streaming using a specified media1 profile of

@@ -126,8 +126,7 @@ bool optionalBool(
 final ObjectSchema profileTokenArgs = ObjectSchema(
   properties: {
     'profile_token': Schema.string(
-      description:
-          'Media profile token, e.g. `Profile_1`. Obtain it from onvif_get_profiles.',
+      description: 'Media profile token, e.g. `Profile_1`. Obtain it from onvif_get_profiles.',
     ),
   },
   required: ['profile_token'],
@@ -137,8 +136,7 @@ final ObjectSchema profileTokenArgs = ObjectSchema(
 final ObjectSchema deviceArgs = ObjectSchema(
   properties: {
     'host': Schema.string(
-      description:
-          'Device host, optionally with a port or scheme, e.g. `192.168.1.10:8080`.',
+      description: 'Device host, optionally with a port or scheme, e.g. `192.168.1.10:8080`.',
     ),
     'username': Schema.string(description: 'Device username.'),
     'password': Schema.string(description: 'Device password.'),

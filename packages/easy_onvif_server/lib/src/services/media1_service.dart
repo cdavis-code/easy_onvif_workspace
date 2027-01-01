@@ -252,7 +252,11 @@ class Media1Service implements OnvifService {
                   b.element('AutoStart', namespaceUri: Xmlns.tt, nest: 'false');
                 },
               );
-              b.element('SessionTimeout', namespaceUri: Xmlns.tt, nest: 'PT60S');
+              b.element(
+                'SessionTimeout',
+                namespaceUri: Xmlns.tt,
+                nest: 'PT60S',
+              );
             },
           );
         },
@@ -285,7 +289,11 @@ class Media1Service implements OnvifService {
             nest: () {
               b.element('Name', namespaceUri: Xmlns.tt, nest: 'Metadata 1');
               b.element('UseCount', namespaceUri: Xmlns.tt, nest: '1');
-              b.element('SessionTimeout', namespaceUri: Xmlns.tt, nest: 'PT60S');
+              b.element(
+                'SessionTimeout',
+                namespaceUri: Xmlns.tt,
+                nest: 'PT60S',
+              );
             },
           );
         },
@@ -333,7 +341,7 @@ class Media1Service implements OnvifService {
 
   // ── Helpers ──────────────────────────────────────────────────────────────
 
-  void _writeProfile(XmlBuilder b, String token, String name) {
+  void _writeProfile(XmlNodeBuilder b, String token, String name) {
     b.element(
       'Profiles',
       namespaceUri: Xmlns.trt,
@@ -344,7 +352,7 @@ class Media1Service implements OnvifService {
     );
   }
 
-  void _writeMediaUri(XmlBuilder b, String uri) {
+  void _writeMediaUri(XmlNodeBuilder b, String uri) {
     b.element(
       'MediaUri',
       namespaceUri: Xmlns.trt,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_solidart/flutter_solidart.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
@@ -62,11 +62,8 @@ class CustomAlerts {
                 FormBuilderSwitch(
                   name: 'wsProxy',
                   title: const Text('ws Proxy'),
-                  onChanged:
-                      (value) =>
-                          value != null
-                              ? showIpAddressField.value = value
-                              : null,
+                  onChanged: (value) =>
+                      value != null ? showIpAddressField.value = value : null,
                 ),
                 Visibility(
                   visible: visible,

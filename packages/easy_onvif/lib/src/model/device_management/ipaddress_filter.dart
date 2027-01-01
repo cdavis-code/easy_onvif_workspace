@@ -53,7 +53,7 @@ class IpAddressFilter implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'SetIPAddressFilter',
     String? namespace = Xmlns.tds,
   }) => builder.element(

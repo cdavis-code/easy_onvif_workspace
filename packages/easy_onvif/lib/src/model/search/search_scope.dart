@@ -44,7 +44,7 @@ class SearchScope implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'Scope',
     String? namespace = Xmlns.tse,
   }) => builder.element(

@@ -29,14 +29,12 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
     registerTool(
       Tool(
         name: 'onvif_connect',
-        description:
-            'Connect to an ONVIF device and discover its services. The password comes from ONVIF_PASSWORD (or the ~/.onvif/credentials.json file on the Dart VM), never from a tool argument.',
+        description: 'Connect to an ONVIF device and discover its services. The password comes from ONVIF_PASSWORD (or the ~/.onvif/credentials.json file on the Dart VM), never from a tool argument.',
         inputSchema: Schema.object(
           properties: {
             'host': Schema.string(
               title: 'Host',
-              description:
-                  'Device host, optionally with a port or scheme, e.g. 192.168.1.10:8080.',
+              description: 'Device host, optionally with a port or scheme, e.g. 192.168.1.10:8080.',
             ),
             'username': Schema.string(
               title: 'Username',
@@ -67,8 +65,7 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
     registerTool(
       Tool(
         name: 'onvif_status',
-        description:
-            'Report whether a device is connected and which services were discovered.',
+        description: 'Report whether a device is connected and which services were discovered.',
         inputSchema: Schema.object(),
       ),
       _onvifStatus,
@@ -76,8 +73,7 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
     registerTool(
       Tool(
         name: 'onvif_probe',
-        description:
-            'WS-Discovery multicast probe. Finds ONVIF devices on the local network without needing credentials.',
+        description: 'WS-Discovery multicast probe. Finds ONVIF devices on the local network without needing credentials.',
         inputSchema: Schema.object(
           properties: {
             'timeout': Schema.int(
@@ -92,8 +88,7 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
     registerTool(
       Tool(
         name: 'onvif_get_device_information',
-        description:
-            'Manufacturer, model, firmware, serial number and hardware id of the device.',
+        description: 'Manufacturer, model, firmware, serial number and hardware id of the device.',
         inputSchema: Schema.object(),
       ),
       _onvifGetDeviceInformation,
@@ -193,8 +188,7 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
     registerTool(
       Tool(
         name: 'onvif_get_discovery_mode',
-        description:
-            'The discovery mode of the device (e.g. Discoverable / DiscoverableInUse).',
+        description: 'The discovery mode of the device (e.g. Discoverable / DiscoverableInUse).',
         inputSchema: Schema.object(),
       ),
       _onvifGetDiscoveryMode,
@@ -202,8 +196,7 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
     registerTool(
       Tool(
         name: 'onvif_get_endpoint_reference',
-        description:
-            'The device service endpoint reference, used to derive the password equivalent for remote user operation.',
+        description: 'The device service endpoint reference, used to derive the password equivalent for remote user operation.',
         inputSchema: Schema.object(),
       ),
       _onvifGetEndpointReference,
@@ -211,8 +204,7 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
     registerTool(
       Tool(
         name: 'onvif_get_profiles',
-        description:
-            'All media profiles. Every other media and PTZ tool needs a `profile_token` from this list.',
+        description: 'All media profiles. Every other media and PTZ tool needs a `profile_token` from this list.',
         inputSchema: Schema.object(
           properties: {
             'referenceToken': Schema.string(
@@ -227,8 +219,7 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
     registerTool(
       Tool(
         name: 'onvif_get_profile',
-        description:
-            'A single media profile by token, as reported by the Media1 service of the device. Use onvif_get_profiles on Media2-only devices.',
+        description: 'A single media profile by token, as reported by the Media1 service of the device. Use onvif_get_profiles on Media2-only devices.',
         inputSchema: Schema.object(
           properties: {
             'profileToken': Schema.string(
@@ -244,8 +235,7 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
     registerTool(
       Tool(
         name: 'onvif_get_stream_uri',
-        description:
-            'The RTSP URI for a live stream from the given profile, with credentials embedded where the device allows it.',
+        description: 'The RTSP URI for a live stream from the given profile, with credentials embedded where the device allows it.',
         inputSchema: Schema.object(
           properties: {
             'profileToken': Schema.string(
@@ -369,8 +359,7 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
     registerTool(
       Tool(
         name: 'onvif_ptz_set_preset',
-        description:
-            'Save the current camera position as a preset. Returns the preset token.',
+        description: 'Save the current camera position as a preset. Returns the preset token.',
         inputSchema: Schema.object(
           properties: {
             'profileToken': Schema.string(
@@ -415,8 +404,7 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
     registerTool(
       Tool(
         name: 'onvif_ptz_absolute_move',
-        description:
-            'Move pan/tilt/zoom to an absolute position in the profile coordinate space (typically -1.0 to 1.0 for pan/tilt).',
+        description: 'Move pan/tilt/zoom to an absolute position in the profile coordinate space (typically -1.0 to 1.0 for pan/tilt).',
         inputSchema: Schema.object(
           properties: {
             'profileToken': Schema.string(
@@ -444,8 +432,7 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
     registerTool(
       Tool(
         name: 'onvif_ptz_relative_move',
-        description:
-            'Move pan/tilt/zoom by a relative amount from the current position.',
+        description: 'Move pan/tilt/zoom by a relative amount from the current position.',
         inputSchema: Schema.object(
           properties: {
             'profileToken': Schema.string(
@@ -473,8 +460,7 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
     registerTool(
       Tool(
         name: 'onvif_ptz_continuous_move',
-        description:
-            'Move at a constant velocity until stopped. Pair with onvif_ptz_stop (or pass a timeout where the device honours one).',
+        description: 'Move at a constant velocity until stopped. Pair with onvif_ptz_stop (or pass a timeout where the device honours one).',
         inputSchema: Schema.object(
           properties: {
             'profileToken': Schema.string(
@@ -530,8 +516,7 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
     registerTool(
       Tool(
         name: 'onvif_ptz_move',
-        description:
-            'One small step in a direction, with automatic fallback when the device rejects relative moves. Use for "pan left a little" style commands.',
+        description: 'One small step in a direction, with automatic fallback when the device rejects relative moves. Use for "pan left a little" style commands.',
         inputSchema: Schema.object(
           properties: {
             'profileToken': Schema.string(
@@ -759,8 +744,7 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
     registerTool(
       Tool(
         name: 'onvif_find_recordings',
-        description:
-            'Starts a recording search and returns the search token. Poll onvif_get_recording_search_results with that token for matches.',
+        description: 'Starts a recording search and returns the search token. Poll onvif_get_recording_search_results with that token for matches.',
         inputSchema: Schema.object(
           properties: {
             'keepAliveTime': Schema.int(
@@ -781,8 +765,7 @@ base class MCPServerWithTools extends MCPServer with ToolsSupport {
     registerTool(
       Tool(
         name: 'onvif_get_recording_search_results',
-        description:
-            'Fetches results for a search token from onvif_find_recordings, waiting up to `wait_time` seconds for more matches to arrive.',
+        description: 'Fetches results for a search token from onvif_find_recordings, waiting up to `wait_time` seconds for more matches to arrive.',
         inputSchema: Schema.object(
           properties: {
             'searchToken': Schema.string(

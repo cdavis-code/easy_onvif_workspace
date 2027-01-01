@@ -27,7 +27,7 @@ class Envelope implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'Envelope',
     String? namespace = Xmlns.s,
   }) => builder.element(
@@ -41,7 +41,7 @@ class Envelope implements XmlSerializable {
     },
   );
 
-  XmlDocument toXml(XmlBuilder builder) {
+  XmlDocument toXml(XmlNodeBuilder builder) {
     builder.declaration(encoding: 'UTF-8');
 
     buildXml(builder);

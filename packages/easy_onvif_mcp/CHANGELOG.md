@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [0.3.0]
 
+* Requires Dart 3.14 (`environment: sdk: ^3.14.0`).
 * Credentials come from `easy_onvif`'s encrypted bundle: the Dart VM binary
   reads `ONVIF_CONFIG_FILE` / `~/.onvif/credentials.json` (plaintext files still
   work) and honours `ONVIF_DEVICE`; the Node bundle reads `ONVIF_BUNDLE` +

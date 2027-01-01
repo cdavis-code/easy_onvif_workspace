@@ -13,9 +13,9 @@ void main() {
         );
 
         expect(
-          GetAudioSourcesResponse.fromJson(
-            envelope.body.response!,
-          ).audioSources.isNotEmpty,
+          GetAudioSourcesResponse.fromJson(envelope.body.response!)
+              .audioSources
+              .isNotEmpty,
           true,
         );
       });
@@ -26,9 +26,9 @@ void main() {
         );
 
         expect(
-          GetMetadataConfigurationResponse.fromJson(
-            envelope.body.response!,
-          ).configuration?.name,
+          GetMetadataConfigurationResponse.fromJson(envelope.body.response!)
+              .configuration
+              ?.name,
           'MetadataConfigurationName_1',
         );
       });
@@ -39,9 +39,9 @@ void main() {
         );
 
         expect(
-          GetMetadataConfigurationsResponse.fromJson(
-            envelope.body.response!,
-          ).configurations.isNotEmpty,
+          GetMetadataConfigurationsResponse.fromJson(envelope.body.response!)
+              .configurations
+              .isNotEmpty,
           true,
         );
       });
@@ -63,9 +63,9 @@ void main() {
         );
 
         expect(
-          GetProfilesResponse.fromJson(
-            envelope.body.response!,
-          ).profiles.isNotEmpty,
+          GetProfilesResponse.fromJson(envelope.body.response!)
+              .profiles
+              .isNotEmpty,
           true,
         );
       });
@@ -76,9 +76,9 @@ void main() {
         );
 
         expect(
-          GetServiceCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities.snapshotUri,
+          GetServiceCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              .snapshotUri,
           true,
         );
       });
@@ -100,9 +100,9 @@ void main() {
         );
 
         expect(
-          GetStreamUriResponse.fromJson(
-                envelope.body.response!,
-              ).mediaUri.timeout ==
+          GetStreamUriResponse.fromJson(envelope.body.response!)
+                  .mediaUri
+                  .timeout ==
               'PT60S',
           true,
         );
@@ -114,9 +114,9 @@ void main() {
         );
 
         expect(
-          GetVideoSourcesResponse.fromJson(
-            envelope.body.response!,
-          ).videoSources.isNotEmpty,
+          GetVideoSourcesResponse.fromJson(envelope.body.response!)
+              .videoSources
+              .isNotEmpty,
           true,
         );
       });
@@ -153,9 +153,9 @@ void main() {
         );
 
         expect(
-          GetAudioSourcesResponse.fromJson(
-            envelope.body.response!,
-          ).audioSources.isNotEmpty,
+          GetAudioSourcesResponse.fromJson(envelope.body.response!)
+              .audioSources
+              .isNotEmpty,
           true,
         );
       });
@@ -166,9 +166,9 @@ void main() {
         );
 
         expect(
-          GetMetadataConfigurationResponse.fromJson(
-            envelope.body.response!,
-          ).configuration?.name,
+          GetMetadataConfigurationResponse.fromJson(envelope.body.response!)
+              .configuration
+              ?.name,
           'metaData',
         );
       });
@@ -179,9 +179,9 @@ void main() {
         );
 
         expect(
-          GetMetadataConfigurationsResponse.fromJson(
-            envelope.body.response!,
-          ).configurations.isNotEmpty,
+          GetMetadataConfigurationsResponse.fromJson(envelope.body.response!)
+              .configurations
+              .isNotEmpty,
           true,
         );
       });
@@ -203,9 +203,9 @@ void main() {
         );
 
         expect(
-          GetProfilesResponse.fromJson(
-            envelope.body.response!,
-          ).profiles.isNotEmpty,
+          GetProfilesResponse.fromJson(envelope.body.response!)
+              .profiles
+              .isNotEmpty,
           true,
         );
       });
@@ -216,9 +216,9 @@ void main() {
         );
 
         expect(
-          GetServiceCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities.snapshotUri,
+          GetServiceCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              .snapshotUri,
           true,
         );
       });
@@ -251,9 +251,9 @@ void main() {
         );
 
         expect(
-          GetVideoSourcesResponse.fromJson(
-            envelope.body.response!,
-          ).videoSources.isNotEmpty,
+          GetVideoSourcesResponse.fromJson(envelope.body.response!)
+              .videoSources
+              .isNotEmpty,
           true,
         );
       });
@@ -290,9 +290,9 @@ void main() {
         );
 
         expect(
-          GetAudioSourcesResponse.fromJson(
-            envelope.body.response!,
-          ).audioSources.isNotEmpty,
+          GetAudioSourcesResponse.fromJson(envelope.body.response!)
+              .audioSources
+              .isNotEmpty,
           true,
         );
       });
@@ -303,9 +303,9 @@ void main() {
         );
 
         expect(
-          GetMetadataConfigurationsResponse.fromJson(
-            envelope.body.response!,
-          ).configurations.isNotEmpty,
+          GetMetadataConfigurationsResponse.fromJson(envelope.body.response!)
+              .configurations
+              .isNotEmpty,
           true,
         );
       });
@@ -316,9 +316,9 @@ void main() {
         );
 
         expect(
-          GetProfilesResponse.fromJson(
-            envelope.body.response!,
-          ).profiles.isNotEmpty,
+          GetProfilesResponse.fromJson(envelope.body.response!)
+              .profiles
+              .isNotEmpty,
           true,
         );
       });
@@ -340,9 +340,9 @@ void main() {
         );
 
         expect(
-          GetVideoSourcesResponse.fromJson(
-            envelope.body.response!,
-          ).videoSources.isNotEmpty,
+          GetVideoSourcesResponse.fromJson(envelope.body.response!)
+              .videoSources
+              .isNotEmpty,
           true,
         );
       });
@@ -379,9 +379,9 @@ void main() {
         );
 
         expect(
-          GetAudioSourcesResponse.fromJson(
-            envelope.body.response!,
-          ).audioSources.isEmpty,
+          GetAudioSourcesResponse.fromJson(envelope.body.response!)
+              .audioSources
+              .isEmpty,
           true,
         );
       });
@@ -392,9 +392,9 @@ void main() {
         );
 
         expect(
-          GetMetadataConfigurationsResponse.fromJson(
-            envelope.body.response!,
-          ).configurations.isNotEmpty,
+          GetMetadataConfigurationsResponse.fromJson(envelope.body.response!)
+              .configurations
+              .isNotEmpty,
           true,
         );
       });
@@ -405,9 +405,9 @@ void main() {
         );
 
         expect(
-          GetProfilesResponse.fromJson(
-            envelope.body.response!,
-          ).profiles.isNotEmpty,
+          GetProfilesResponse.fromJson(envelope.body.response!)
+              .profiles
+              .isNotEmpty,
           true,
         );
       });
@@ -418,9 +418,9 @@ void main() {
         );
 
         expect(
-          GetServiceCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities.snapshotUri,
+          GetServiceCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              .snapshotUri,
           true,
         );
       });
@@ -442,9 +442,9 @@ void main() {
         );
 
         expect(
-          GetVideoSourcesResponse.fromJson(
-            envelope.body.response!,
-          ).videoSources.isNotEmpty,
+          GetVideoSourcesResponse.fromJson(envelope.body.response!)
+              .videoSources
+              .isNotEmpty,
           true,
         );
       });
@@ -457,9 +457,9 @@ void main() {
         );
 
         expect(
-          GetAudioSourcesResponse.fromJson(
-            envelope.body.response!,
-          ).audioSources.isEmpty,
+          GetAudioSourcesResponse.fromJson(envelope.body.response!)
+              .audioSources
+              .isEmpty,
           false,
         );
       });
@@ -470,9 +470,9 @@ void main() {
         );
 
         expect(
-          GetMetadataConfigurationResponse.fromJson(
-            envelope.body.response!,
-          ).configuration?.name,
+          GetMetadataConfigurationResponse.fromJson(envelope.body.response!)
+              .configuration
+              ?.name,
           'MetadataConfiguration',
         );
       });
@@ -483,9 +483,9 @@ void main() {
         );
 
         expect(
-          GetMetadataConfigurationsResponse.fromJson(
-            envelope.body.response!,
-          ).configurations.isNotEmpty,
+          GetMetadataConfigurationsResponse.fromJson(envelope.body.response!)
+              .configurations
+              .isNotEmpty,
           true,
         );
       });
@@ -507,9 +507,9 @@ void main() {
         );
 
         expect(
-          GetProfilesResponse.fromJson(
-            envelope.body.response!,
-          ).profiles.isNotEmpty,
+          GetProfilesResponse.fromJson(envelope.body.response!)
+              .profiles
+              .isNotEmpty,
           true,
         );
       });
@@ -520,9 +520,9 @@ void main() {
         );
 
         expect(
-          GetServiceCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities.snapshotUri,
+          GetServiceCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              .snapshotUri,
           true,
         );
       });
@@ -555,9 +555,9 @@ void main() {
         );
 
         expect(
-          GetVideoSourcesResponse.fromJson(
-            envelope.body.response!,
-          ).videoSources.isNotEmpty,
+          GetVideoSourcesResponse.fromJson(envelope.body.response!)
+              .videoSources
+              .isNotEmpty,
           true,
         );
       });
@@ -594,9 +594,9 @@ void main() {
         );
 
         expect(
-          GetAudioSourcesResponse.fromJson(
-            envelope.body.response!,
-          ).audioSources.isEmpty,
+          GetAudioSourcesResponse.fromJson(envelope.body.response!)
+              .audioSources
+              .isEmpty,
           false,
         );
       });
@@ -607,9 +607,9 @@ void main() {
         );
 
         expect(
-          GetMetadataConfigurationResponse.fromJson(
-            envelope.body.response!,
-          ).configuration?.name,
+          GetMetadataConfigurationResponse.fromJson(envelope.body.response!)
+              .configuration
+              ?.name,
           'metadata_config',
         );
       });
@@ -620,9 +620,9 @@ void main() {
         );
 
         expect(
-          GetMetadataConfigurationsResponse.fromJson(
-            envelope.body.response!,
-          ).configurations.isNotEmpty,
+          GetMetadataConfigurationsResponse.fromJson(envelope.body.response!)
+              .configurations
+              .isNotEmpty,
           true,
         );
       });
@@ -644,9 +644,9 @@ void main() {
         );
 
         expect(
-          GetProfilesResponse.fromJson(
-            envelope.body.response!,
-          ).profiles.isNotEmpty,
+          GetProfilesResponse.fromJson(envelope.body.response!)
+              .profiles
+              .isNotEmpty,
           true,
         );
       });
@@ -657,9 +657,9 @@ void main() {
         );
 
         expect(
-          GetServiceCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities.snapshotUri,
+          GetServiceCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              .snapshotUri,
           true,
         );
       });
@@ -690,9 +690,9 @@ void main() {
         );
 
         expect(
-          GetVideoSourcesResponse.fromJson(
-            envelope.body.response!,
-          ).videoSources.isNotEmpty,
+          GetVideoSourcesResponse.fromJson(envelope.body.response!)
+              .videoSources
+              .isNotEmpty,
           true,
         );
       });
@@ -729,9 +729,9 @@ void main() {
         );
 
         expect(
-          GetMetadataConfigurationResponse.fromJson(
-            envelope.body.response!,
-          ).configuration?.name,
+          GetMetadataConfigurationResponse.fromJson(envelope.body.response!)
+              .configuration
+              ?.name,
           'METADATA_CH0',
         );
       });
@@ -742,9 +742,9 @@ void main() {
         );
 
         expect(
-          GetMetadataConfigurationsResponse.fromJson(
-            envelope.body.response!,
-          ).configurations.isNotEmpty,
+          GetMetadataConfigurationsResponse.fromJson(envelope.body.response!)
+              .configurations
+              .isNotEmpty,
           true,
         );
       });
@@ -766,9 +766,9 @@ void main() {
         );
 
         expect(
-          GetProfilesResponse.fromJson(
-            envelope.body.response!,
-          ).profiles.isNotEmpty,
+          GetProfilesResponse.fromJson(envelope.body.response!)
+              .profiles
+              .isNotEmpty,
           true,
         );
       });
@@ -779,9 +779,10 @@ void main() {
         );
 
         expect(
-          GetServiceCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities.streamingCapabilities.rtp_tcp,
+          GetServiceCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              .streamingCapabilities
+              .rtp_tcp,
           true,
         );
       });
@@ -814,9 +815,9 @@ void main() {
         );
 
         expect(
-          GetVideoSourcesResponse.fromJson(
-            envelope.body.response!,
-          ).videoSources.isNotEmpty,
+          GetVideoSourcesResponse.fromJson(envelope.body.response!)
+              .videoSources
+              .isNotEmpty,
           true,
         );
       });

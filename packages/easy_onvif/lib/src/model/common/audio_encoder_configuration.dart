@@ -61,9 +61,9 @@ class AudioEncoderConfiguration {
   factory AudioEncoderConfiguration.fromJson(Map<String, dynamic> json) =>
       _$AudioEncoderConfigurationFromJson(json);
 
-  Map<String, dynamic> toJson() => _$AudioEncoderConfigurationToJson(
-    this,
-  ).convertFieldsToXmlMap(_xmlMappedFields);
+  Map<String, dynamic> toJson() =>
+      _$AudioEncoderConfigurationToJson(this)
+          .convertFieldsToXmlMap(_xmlMappedFields);
 
   static AudioCodecEncoding mappedToAudioCodecEncoding(
     Map<String, dynamic> value,

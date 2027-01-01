@@ -211,8 +211,16 @@ class Media2Service implements OnvifService {
                 'RateControl',
                 namespaceUri: Xmlns.tt,
                 nest: () {
-                  b.element('FrameRateLimit', namespaceUri: Xmlns.tt, nest: '15');
-                  b.element('BitrateLimit', namespaceUri: Xmlns.tt, nest: '2048');
+                  b.element(
+                    'FrameRateLimit',
+                    namespaceUri: Xmlns.tt,
+                    nest: '15',
+                  );
+                  b.element(
+                    'BitrateLimit',
+                    namespaceUri: Xmlns.tt,
+                    nest: '2048',
+                  );
                 },
               );
               b.element('Quality', namespaceUri: Xmlns.tt, nest: '5.0');
@@ -308,7 +316,7 @@ class Media2Service implements OnvifService {
     });
   }
 
-  void _writeIntRange(XmlBuilder b, String name, int min, int max) {
+  void _writeIntRange(XmlNodeBuilder b, String name, int min, int max) {
     b.element(
       name,
       namespaceUri: Xmlns.tt,

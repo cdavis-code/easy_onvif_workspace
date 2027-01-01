@@ -73,8 +73,7 @@ class OnvifListDevicesProbeCommand extends OnvifHelperCommand {
       abbr: 't',
       valueHelp: 'number',
       defaultsTo: '${MulticastProbe.defaultTimeout}',
-      help:
-          'The number of seconds to accept probe responses from devices.  Ignored of --start-proxy-server is set.',
+      help: 'The number of seconds to accept probe responses from devices.  Ignored of --start-proxy-server is set.',
     );
   }
 

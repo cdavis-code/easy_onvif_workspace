@@ -9,8 +9,9 @@ import 'webrtc_session.dart';
 
 /// Builds a [WebrtcSession] that reports outgoing signaling messages through
 /// [send]. Injected so tests can substitute a fake session.
-typedef WebrtcSessionFactory =
-    WebrtcSession Function(void Function(Map<String, dynamic> message) send);
+typedef WebrtcSessionFactory = WebrtcSession Function(
+  void Function(Map<String, dynamic> message) send,
+);
 
 /// Manages browser WebRTC sessions for the `/onvif/webrtc` signaling endpoint.
 ///

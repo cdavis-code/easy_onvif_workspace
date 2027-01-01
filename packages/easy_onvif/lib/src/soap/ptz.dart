@@ -7,7 +7,7 @@ import 'transport.dart';
 import 'xmlns.dart';
 
 class PtzRequest {
-  static XmlBuilder get builder => Transport.builder;
+  static XmlNodeBuilder get builder => Transport.builder;
 
   static XmlDocumentFragment absoluteMove(
     String profileToken, {
@@ -80,9 +80,8 @@ class PtzRequest {
       nest: () {
         builder.namespaceUri(null, Xmlns.tptz);
 
-        ReferenceToken(
-          profileToken,
-        ).buildXml(builder, tag: 'PTZConfigurationToken');
+        ReferenceToken(profileToken)
+            .buildXml(builder, tag: 'PTZConfigurationToken');
       },
     );
 
@@ -96,9 +95,8 @@ class PtzRequest {
       nest: () {
         builder.namespaceUri(null, Xmlns.tptz);
 
-        ReferenceToken(
-          profileToken,
-        ).buildXml(builder, tag: 'ConfigurationToken');
+        ReferenceToken(profileToken)
+            .buildXml(builder, tag: 'ConfigurationToken');
       },
     );
 
@@ -135,9 +133,8 @@ class PtzRequest {
 
         ReferenceToken(profileToken).buildXml(builder);
 
-        ReferenceToken(
-          presetTourToken,
-        ).buildXml(builder, tag: 'PresetTourToken');
+        ReferenceToken(presetTourToken)
+            .buildXml(builder, tag: 'PresetTourToken');
       },
     );
 
@@ -316,9 +313,8 @@ class PtzRequest {
         );
 
         if (presetToken != null) {
-          ReferenceToken(
-            presetToken,
-          ).buildXml(builder, tag: 'PresetToken', namespace: Xmlns.tptz);
+          ReferenceToken(presetToken)
+              .buildXml(builder, tag: 'PresetToken', namespace: Xmlns.tptz);
         }
       },
     );

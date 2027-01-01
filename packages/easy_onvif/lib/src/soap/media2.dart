@@ -8,7 +8,7 @@ import 'transport.dart';
 import 'xmlns.dart';
 
 class Media2Request {
-  static XmlBuilder get builder => Transport.builder;
+  static XmlNodeBuilder get builder => Transport.builder;
 
   /// XML for the [deleteProfile]
   static XmlDocumentFragment deleteProfile(String referenceToken) {
@@ -104,9 +104,8 @@ class Media2Request {
         builder.namespaceUri(null, Xmlns.tr2);
 
         if (configurationToken != null) {
-          ReferenceToken(
-            configurationToken,
-          ).buildXml(builder, tag: 'ConfigurationToken');
+          ReferenceToken(configurationToken)
+              .buildXml(builder, tag: 'ConfigurationToken');
         }
 
         if (profileToken != null) {
@@ -127,9 +126,8 @@ class Media2Request {
       nest: () {
         builder.namespaceUri(null, Xmlns.tr2);
 
-        ReferenceToken(
-          configurationToken,
-        ).buildXml(builder, tag: 'ConfigurationToken');
+        ReferenceToken(configurationToken)
+            .buildXml(builder, tag: 'ConfigurationToken');
       },
     );
 
@@ -147,9 +145,8 @@ class Media2Request {
         builder.namespaceUri(null, Xmlns.tr2);
 
         if (configurationToken != null) {
-          ReferenceToken(
-            configurationToken,
-          ).buildXml(builder, tag: 'ConfigurationToken');
+          ReferenceToken(configurationToken)
+              .buildXml(builder, tag: 'ConfigurationToken');
         }
 
         if (profileToken != null) {

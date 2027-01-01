@@ -44,7 +44,7 @@ class RecordingEventFilter implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'EventFilter',
     String? namespace = Xmlns.trc,
   }) => builder.element(

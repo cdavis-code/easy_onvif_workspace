@@ -352,9 +352,8 @@ class _RtspConnection {
   void _handleSetup(int cseq, String url, Map<String, String> headers) {
     final transport = headers['transport'] ?? '';
 
-    final interleaved = RegExp(
-      r'interleaved=(\d+)-(\d+)',
-    ).firstMatch(transport);
+    final interleaved = RegExp(r'interleaved=(\d+)-(\d+)')
+        .firstMatch(transport);
 
     final isAudio = url.contains('trackID=1');
 

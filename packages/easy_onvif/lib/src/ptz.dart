@@ -161,9 +161,8 @@ class Ptz extends Operation {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return GetConfigurationResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).ptzConfiguration;
+    return GetConfigurationResponse.fromJson(responseEnvelope.body.response!)
+        .ptzConfiguration;
   }
 
   /// List supported coordinate systems including their range limitations.
@@ -266,9 +265,8 @@ class Ptz extends Operation {
 
     if (responseEnvelope.body.response == null) throw Exception();
 
-    final presets = GetPresetsResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).presets;
+    final presets = GetPresetsResponse.fromJson(responseEnvelope.body.response!)
+        .presets;
 
     limit = (limit! > presets.length) ? presets.length : limit;
 
@@ -297,9 +295,8 @@ class Ptz extends Operation {
 
     if (responseEnvelope.body.response == null) throw Exception();
 
-    return GetPresetTourResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).presetTour;
+    return GetPresetTourResponse.fromJson(responseEnvelope.body.response!)
+        .presetTour;
   }
 
   /// Operation to request PTZ preset tours in the selected media profiles.
@@ -315,9 +312,8 @@ class Ptz extends Operation {
 
     if (responseEnvelope.body.response == null) throw Exception();
 
-    return GetPresetToursResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).presetTours;
+    return GetPresetToursResponse.fromJson(responseEnvelope.body.response!)
+        .presetTours;
   }
 
   /// Helper method
@@ -365,9 +361,8 @@ class Ptz extends Operation {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return GetStatusResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).ptzStatus;
+    return GetStatusResponse.fromJson(responseEnvelope.body.response!)
+        .ptzStatus;
   }
 
   /// Operation to move the PTZ device to it's "home" position. The operation is
@@ -668,9 +663,8 @@ class Ptz extends Operation {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return SetPresetResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).presetToken;
+    return SetPresetResponse.fromJson(responseEnvelope.body.response!)
+        .presetToken;
   }
 
   /// Operation to stop ongoing pan, tilt and zoom movements of absolute

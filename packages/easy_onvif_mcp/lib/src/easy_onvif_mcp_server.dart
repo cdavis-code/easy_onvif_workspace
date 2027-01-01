@@ -248,8 +248,7 @@ class EasyOnvifMcpServer {
   Future<Map<String, dynamic>> connect({
     @Parameter(
       title: 'Host',
-      description:
-          'Device host, optionally with a port or scheme, e.g. 192.168.1.10:8080.',
+      description: 'Device host, optionally with a port or scheme, e.g. 192.168.1.10:8080.',
       example: '192.168.1.10',
     )
     required String host,
@@ -296,8 +295,7 @@ class EasyOnvifMcpServer {
   /// Reports the connection and the discovered services.
   @Tool(
     name: 'status',
-    description:
-        'Report whether a device is connected and which services were discovered.',
+    description: 'Report whether a device is connected and which services were discovered.',
   )
   Future<Map<String, dynamic>> status() => _serialized(() async {
     final client = _client;
@@ -339,8 +337,7 @@ class EasyOnvifMcpServer {
   /// Manufacturer, model, firmware, serial number and hardware id.
   @Tool(
     name: 'get_device_information',
-    description:
-        'Manufacturer, model, firmware, serial number and hardware id of the device.',
+    description: 'Manufacturer, model, firmware, serial number and hardware id of the device.',
   )
   Future<Object?> getDeviceInformation() =>
       _read((onvif) => onvif.deviceManagement.getDeviceInformation());
@@ -432,8 +429,7 @@ class EasyOnvifMcpServer {
   /// Discovery mode.
   @Tool(
     name: 'get_discovery_mode',
-    description:
-        'The discovery mode of the device (e.g. Discoverable / DiscoverableInUse).',
+    description: 'The discovery mode of the device (e.g. Discoverable / DiscoverableInUse).',
   )
   Future<Object?> getDiscoveryMode() =>
       _read((onvif) => onvif.deviceManagement.getDiscoveryMode());
@@ -589,8 +585,7 @@ class EasyOnvifMcpServer {
   /// Save the current position as a preset.
   @Tool(
     name: 'ptz_set_preset',
-    description:
-        'Save the current camera position as a preset. Returns the preset token.',
+    description: 'Save the current camera position as a preset. Returns the preset token.',
   )
   Future<Object?> ptzSetPreset({
     @Parameter(title: 'Profile Token', description: 'Media profile token.')

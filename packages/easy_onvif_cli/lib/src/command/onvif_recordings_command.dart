@@ -55,22 +55,19 @@ class OnvifCreateRecordingRecordingsCommand extends OnvifHelperCommand {
         'source-source-id',
         valueHelp: 'string',
         mandatory: true,
-        help:
-            'Identifier for the source chosen by the client that creates the structure. This identifier is opaque to the device. Clients may use any type of URI for this field. A device shall support at least 128 characters.',
+        help: 'Identifier for the source chosen by the client that creates the structure. This identifier is opaque to the device. Clients may use any type of URI for this field. A device shall support at least 128 characters.',
       )
       ..addOption(
         'source-name',
         valueHelp: 'string',
         mandatory: true,
-        help:
-            'Informative user readable name of the source, e.g. "Camera23". A device shall support at least 20 characters.',
+        help: 'Informative user readable name of the source, e.g. "Camera23". A device shall support at least 20 characters.',
       )
       ..addOption(
         'source-location',
         valueHelp: 'string',
         mandatory: true,
-        help:
-            'Informative description of the physical location of the source, e.g. the coordinates on a map.',
+        help: 'Informative description of the physical location of the source, e.g. the coordinates on a map.',
       )
       ..addOption(
         'source-description',
@@ -82,8 +79,7 @@ class OnvifCreateRecordingRecordingsCommand extends OnvifHelperCommand {
         'source-address',
         valueHelp: 'string',
         mandatory: true,
-        help:
-            'URI provided by the service supplying data to be recorded. A device shall support at least 128 characters.',
+        help: 'URI provided by the service supplying data to be recorded. A device shall support at least 128 characters.',
       )
       ..addOption(
         'content',
@@ -95,8 +91,7 @@ class OnvifCreateRecordingRecordingsCommand extends OnvifHelperCommand {
         'maximum-retention-time',
         valueHelp: 'duration',
         defaultsTo: 'PT0S',
-        help:
-            'Specifies the maximum time that data in any track within the recording shall be stored. The device shall delete any data older than the maximum retention time. Such data shall not be accessible anymore. If the MaximumRetentionPeriod is set to 0, the device shall not limit the retention time of stored data, except by resource constraints. Whatever the value of MaximumRetentionTime, the device may automatically delete recordings to free up storage space for new recordings.',
+        help: 'Specifies the maximum time that data in any track within the recording shall be stored. The device shall delete any data older than the maximum retention time. Such data shall not be accessible anymore. If the MaximumRetentionPeriod is set to 0, the device shall not limit the retention time of stored data, except by resource constraints. Whatever the value of MaximumRetentionTime, the device may automatically delete recordings to free up storage space for new recordings.',
       );
   }
 
@@ -146,15 +141,13 @@ class OnvifCreateRecordingJobRecordingsCommand extends OnvifHelperCommand {
       ..addOption(
         'job-configuration-schedule-token',
         valueHelp: 'string',
-        help:
-            'This attribute adds an additional requirement for activating the recording job. If this optional field is provided the job shall only record if the schedule exists and is active.',
+        help: 'This attribute adds an additional requirement for activating the recording job. If this optional field is provided the job shall only record if the schedule exists and is active.',
       )
       ..addOption(
         'job-configuration-recording-token',
         valueHelp: 'string',
         mandatory: true,
-        help:
-            'Identifies the recording to which this job shall store the received data.',
+        help: 'Identifies the recording to which this job shall store the received data.',
       )
       ..addOption(
         'job-configuration-mode',
@@ -162,8 +155,7 @@ class OnvifCreateRecordingJobRecordingsCommand extends OnvifHelperCommand {
         allowed: RecordingJobConfigurationMode.values
             .map((mode) => mode.value)
             .toList(),
-        help:
-            '''The mode of the job. If it is idle, nothing shall happen. If it is active, the device shall try to obtain data from the receivers. A client shall use GetRecordingJobState to determine if data transfer is really taking place.
+        help: '''The mode of the job. If it is idle, nothing shall happen. If it is active, the device shall try to obtain data from the receivers. A client shall use GetRecordingJobState to determine if data transfer is really taking place.
 
 The only valid values for Mode shall be “Idle” and “Active”.''',
       )
@@ -171,8 +163,7 @@ The only valid values for Mode shall be “Idle” and “Active”.''',
         'job-configuration-priority',
         valueHelp: 'int',
         mandatory: true,
-        help:
-            'This shall be a non-negative number. If there are multiple recording jobs that store data to the same track, the device will only store the data for the recording job with the highest priority. The priority is specified per recording job, but the device shall determine the priority of each track individually. If there are two recording jobs with the same priority, the device shall record the data corresponding to the recording job that was activated the latest.',
+        help: 'This shall be a non-negative number. If there are multiple recording jobs that store data to the same track, the device will only store the data for the recording job with the highest priority. The priority is specified per recording job, but the device shall determine the priority of each track individually. If there are two recording jobs with the same priority, the device shall record the data corresponding to the recording job that was activated the latest.',
       );
   }
 

@@ -66,7 +66,7 @@ class WebrtcConfiguration implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'WebRTCConfiguration',
     String? namespace = Xmlns.tr2,
   }) => builder.element(

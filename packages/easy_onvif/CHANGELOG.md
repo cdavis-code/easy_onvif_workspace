@@ -11,6 +11,8 @@
   resolves to an unsupported stub in a browser.
 * Legacy `{"host","username","password"}` files are still readable as a single
   `default` device.
+* Requires Dart 3.14 (`environment: sdk: ^3.14.0`); upgraded `xml` to 7.4 and
+  moved XML building to `XmlNodeBuilder`.
 
 ## 3.2.0
 

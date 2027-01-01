@@ -42,9 +42,8 @@ class Imaging extends Operation {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return GetCurrentPresetResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).preset;
+    return GetCurrentPresetResponse.fromJson(responseEnvelope.body.response!)
+        .preset;
   }
 
   /// Via this command the list of available Imaging Presets can be requested.
@@ -63,15 +62,13 @@ class Imaging extends Operation {
 
     if (responseEnvelope.body.response == null) throw Exception();
 
-    final presets = GetPresetsResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).presets;
+    final presets = GetPresetsResponse.fromJson(responseEnvelope.body.response!)
+        .presets;
 
     limit = (limit! > presets.length) ? presets.length : limit;
 
-    return GetPresetsResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).presets.sublist(0, limit);
+    return GetPresetsResponse.fromJson(responseEnvelope.body.response!).presets
+        .sublist(0, limit);
   }
 
   /// Returns the capabilities of the imaging service. The result is returned in
@@ -112,9 +109,8 @@ class Imaging extends Operation {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return GetStatusResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).imagingStatus20;
+    return GetStatusResponse.fromJson(responseEnvelope.body.response!)
+        .imagingStatus20;
   }
 
   /// The [setCurrentPreset] command shall request a given Imaging Preset to be

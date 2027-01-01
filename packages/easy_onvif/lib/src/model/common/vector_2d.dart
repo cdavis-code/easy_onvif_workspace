@@ -38,7 +38,7 @@ class Vector2D implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'Vector2D',
     String? namespace = Xmlns.tt,
   }) => builder.element(

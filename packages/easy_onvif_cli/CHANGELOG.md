@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
   plaintext file.
 * `ONVIF_HOST` / `ONVIF_USERNAME` / `ONVIF_PASSWORD` still override any file;
   setting only some of them is now an error instead of a mix of sources.
+* Requires Dart 3.14 (`environment: sdk: ^3.14.0`).
 
 ## [3.2.0] - 2026-10-26
 

@@ -14,17 +14,20 @@ extension Helpers on String {
     return Uri.parse(this);
   }
 
-  void buildXml(XmlBuilder builder, {required String tag, String? namespace}) =>
-      builder.element(
-        tag,
-        nest: () {
-          if (namespace != null) {
-            builder.namespaceUri(null, namespace);
-          }
+  void buildXml(
+    XmlNodeBuilder builder, {
+    required String tag,
+    String? namespace,
+  }) => builder.element(
+    tag,
+    nest: () {
+      if (namespace != null) {
+        builder.namespaceUri(null, namespace);
+      }
 
-          builder.text(this);
-        },
-      );
+      builder.text(this);
+    },
+  );
 }
 
 extension MapExtension on Map<String, dynamic> {

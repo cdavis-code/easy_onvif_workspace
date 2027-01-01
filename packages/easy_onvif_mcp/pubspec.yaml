@@ -16,7 +16,7 @@ topics:
   - ai
 
 environment:
-  sdk: ^3.10.3
+  sdk: ^3.14.0
 
 executables:
   easy_onvif_mcp: easy_onvif_mcp_server

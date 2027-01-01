@@ -60,7 +60,7 @@ class Header implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'Header',
     String? namespace = Xmlns.s,
   }) {

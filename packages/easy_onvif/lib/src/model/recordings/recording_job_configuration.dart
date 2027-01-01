@@ -72,7 +72,7 @@ class RecordingJobConfiguration implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'JobConfiguration',
     String? namespace = Xmlns.trc,
   }) => builder.element(
@@ -81,14 +81,12 @@ class RecordingJobConfiguration implements XmlSerializable {
       builder.namespaceUri(null, namespace!);
 
       if (scheduleToken != null) {
-        ReferenceToken(
-          scheduleToken!,
-        ).buildXml(builder, tag: 'ScheduleToken', namespace: Xmlns.trc);
+        ReferenceToken(scheduleToken!)
+            .buildXml(builder, tag: 'ScheduleToken', namespace: Xmlns.trc);
       }
 
-      ReferenceToken(
-        recordingToken,
-      ).buildXml(builder, tag: 'RecordingToken', namespace: Xmlns.trc);
+      ReferenceToken(recordingToken)
+          .buildXml(builder, tag: 'RecordingToken', namespace: Xmlns.trc);
 
       _$RecordingJobConfigurationModeEnumMap[mode]!.buildXml(
         builder,

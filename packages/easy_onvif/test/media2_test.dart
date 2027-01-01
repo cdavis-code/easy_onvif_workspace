@@ -26,9 +26,9 @@ void main() {
         );
 
         expect(
-          GetMetadataConfigurationsResponse.fromJson(
-            envelope.body.response!,
-          ).configurations.isNotEmpty,
+          GetMetadataConfigurationsResponse.fromJson(envelope.body.response!)
+              .configurations
+              .isNotEmpty,
           true,
         );
       });
@@ -39,9 +39,9 @@ void main() {
         );
 
         expect(
-          GetProfilesResponse.fromJson(
-            envelope.body.response!,
-          ).profiles.isNotEmpty,
+          GetProfilesResponse.fromJson(envelope.body.response!)
+              .profiles
+              .isNotEmpty,
           true,
         );
       });
@@ -52,9 +52,9 @@ void main() {
         );
 
         expect(
-          GetServiceCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities.snapshotUri,
+          GetServiceCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              .snapshotUri,
           true,
         );
       });
@@ -76,8 +76,7 @@ void main() {
         );
 
         expect(
-          GetStreamUriResponse.fromJson(envelope.body.response!).uri ==
-              'rtsp://192.168.2.119/test.mp4&ve=H264&w=1280&h=720&ae=PCMU&sr=8000',
+          GetStreamUriResponse.fromJson(envelope.body.response!).uri == 'rtsp://192.168.2.119/test.mp4&ve=H264&w=1280&h=720&ae=PCMU&sr=8000',
           true,
         );
       });
@@ -127,9 +126,9 @@ void main() {
         );
 
         expect(
-          GetMetadataConfigurationsResponse.fromJson(
-            envelope.body.response!,
-          ).configurations.isNotEmpty,
+          GetMetadataConfigurationsResponse.fromJson(envelope.body.response!)
+              .configurations
+              .isNotEmpty,
           true,
         );
       });
@@ -140,9 +139,9 @@ void main() {
         );
 
         expect(
-          GetProfilesResponse.fromJson(
-            envelope.body.response!,
-          ).profiles.isNotEmpty,
+          GetProfilesResponse.fromJson(envelope.body.response!)
+              .profiles
+              .isNotEmpty,
           true,
         );
       });
@@ -153,9 +152,9 @@ void main() {
         );
 
         expect(
-          GetServiceCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities.snapshotUri,
+          GetServiceCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              .snapshotUri,
           true,
         );
       });
@@ -177,8 +176,7 @@ void main() {
         );
 
         expect(
-          GetStreamUriResponse.fromJson(envelope.body.response!).uri ==
-              'rtsp://192.168.1.182/Streaming/Channels/101?transportmode=unicast&profile=Profile_1',
+          GetStreamUriResponse.fromJson(envelope.body.response!).uri == 'rtsp://192.168.1.182/Streaming/Channels/101?transportmode=unicast&profile=Profile_1',
           true,
         );
       });
@@ -228,9 +226,9 @@ void main() {
         );
 
         expect(
-          GetMetadataConfigurationsResponse.fromJson(
-            envelope.body.response!,
-          ).configurations.isNotEmpty,
+          GetMetadataConfigurationsResponse.fromJson(envelope.body.response!)
+              .configurations
+              .isNotEmpty,
           true,
         );
       });
@@ -241,9 +239,9 @@ void main() {
         );
 
         expect(
-          GetProfilesResponse.fromJson(
-            envelope.body.response!,
-          ).profiles.isNotEmpty,
+          GetProfilesResponse.fromJson(envelope.body.response!)
+              .profiles
+              .isNotEmpty,
           true,
         );
       });
@@ -254,9 +252,9 @@ void main() {
         );
 
         expect(
-          GetServiceCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities.snapshotUri,
+          GetServiceCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              .snapshotUri,
           true,
         );
       });
@@ -293,9 +291,9 @@ void main() {
         );
 
         expect(
-          GetMetadataConfigurationsResponse.fromJson(
-            envelope.body.response!,
-          ).configurations.isNotEmpty,
+          GetMetadataConfigurationsResponse.fromJson(envelope.body.response!)
+              .configurations
+              .isNotEmpty,
           true,
         );
       });
@@ -306,9 +304,9 @@ void main() {
         );
 
         expect(
-          GetProfilesResponse.fromJson(
-            envelope.body.response!,
-          ).profiles.isNotEmpty,
+          GetProfilesResponse.fromJson(envelope.body.response!)
+              .profiles
+              .isNotEmpty,
           true,
         );
       });
@@ -319,9 +317,9 @@ void main() {
         );
 
         expect(
-          GetServiceCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities.snapshotUri,
+          GetServiceCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              .snapshotUri,
           true,
         );
       });
@@ -419,9 +417,9 @@ void main() {
         );
 
         expect(
-          GetMetadataConfigurationsResponse.fromJson(
-            envelope.body.response!,
-          ).configurations.isNotEmpty,
+          GetMetadataConfigurationsResponse.fromJson(envelope.body.response!)
+              .configurations
+              .isNotEmpty,
           true,
         );
       });
@@ -432,9 +430,9 @@ void main() {
         );
 
         expect(
-          GetProfilesResponse.fromJson(
-            envelope.body.response!,
-          ).profiles.isNotEmpty,
+          GetProfilesResponse.fromJson(envelope.body.response!)
+              .profiles
+              .isNotEmpty,
           true,
         );
       });
@@ -445,9 +443,9 @@ void main() {
         );
 
         expect(
-          GetServiceCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities.snapshotUri,
+          GetServiceCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              .snapshotUri,
           true,
         );
       });

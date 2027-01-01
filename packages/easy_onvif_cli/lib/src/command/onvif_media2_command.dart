@@ -55,8 +55,7 @@ class OnvifGetMetadataConfigurationOptionsMediaCommand
       ..addOption(
         'profile-token',
         valueHelp: 'string',
-        help:
-            'Contains the token of an existing media profile the configurations shall be compatible with.',
+        help: 'Contains the token of an existing media profile the configurations shall be compatible with.',
       );
   }
 
@@ -100,8 +99,7 @@ class OnvifGetMetadataConfigurations2MediaCommand extends OnvifHelperCommand {
       ..addOption(
         'profile-token',
         valueHelp: 'string',
-        help:
-            'Contains the token of an existing media profile the configurations shall be compatible with.',
+        help: 'Contains the token of an existing media profile the configurations shall be compatible with.',
       );
   }
 
@@ -160,8 +158,7 @@ class OnvifGetProfiles2MediaCommand extends OnvifHelperCommand {
           'VideoSource',
           'PTZ',
         ],
-        help:
-            'The types shall be provided as defined by tr2:ConfigurationEnumeration.',
+        help: 'The types shall be provided as defined by tr2:ConfigurationEnumeration.',
       );
   }
 
@@ -230,8 +227,7 @@ class OnvifGetSnapshotUri2MediaCommand extends OnvifHelperCommand {
       abbr: 't',
       valueHelp: 'token',
       mandatory: true,
-      help:
-          'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
+      help: 'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
     );
   }
 
@@ -287,8 +283,7 @@ class OnvifGetStreamUri2MediaCommand extends OnvifHelperCommand {
         abbr: 't',
         valueHelp: 'token',
         mandatory: true,
-        help:
-            'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
+        help: 'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
       )
       ..addOption(
         'protocol',
@@ -302,8 +297,7 @@ class OnvifGetStreamUri2MediaCommand extends OnvifHelperCommand {
           'RtspsMulticast',
           'RtspOverHttp',
         ],
-        help:
-            'The Protocol defines how the encoded data is expected to be streamed to the client',
+        help: 'The Protocol defines how the encoded data is expected to be streamed to the client',
       );
   }
 
@@ -379,8 +373,7 @@ class OnvifGetVideoEncoderConfigurationsMediaCommand
         'profile-token',
         abbr: 't',
         valueHelp: 'string',
-        help:
-            'Contains the token of an existing media profile the configurations shall be compatible with.',
+        help: 'Contains the token of an existing media profile the configurations shall be compatible with.',
       )
       ..addOption(
         'configuration-token',
@@ -431,8 +424,7 @@ class OnvifGetVideoSourceConfigurationOptionsMediaCommand
       ..addOption(
         'profile-token',
         valueHelp: 'string',
-        help:
-            'Contains the token of an existing media profile the configurations shall be compatible with.',
+        help: 'Contains the token of an existing media profile the configurations shall be compatible with.',
       );
   }
 
@@ -474,8 +466,7 @@ class OnvifStartMulticastStreaming2MediaCommand extends OnvifHelperCommand {
       abbr: 't',
       valueHelp: 'token',
       mandatory: true,
-      help:
-          'Contains the token of the Profile that is used to define the multicast stream.',
+      help: 'Contains the token of the Profile that is used to define the multicast stream.',
     );
   }
 
@@ -506,8 +497,7 @@ class OnvifStopMulticastStreaming2MediaCommand extends OnvifHelperCommand {
       abbr: 't',
       valueHelp: 'token',
       mandatory: true,
-      help:
-          'Contains the token of the Profile that is used to define the multicast stream.',
+      help: 'Contains the token of the Profile that is used to define the multicast stream.',
     );
   }
 
@@ -595,8 +585,7 @@ class OnvifSetWebRTCConfigurationsMediaCommand extends OnvifHelperCommand {
     argParser.addOption(
       'json-file',
       abbr: 'f',
-      help:
-          'Path to a JSON file containing a list of WebrtcConfiguration objects.',
+      help: 'Path to a JSON file containing a list of WebrtcConfiguration objects.',
     );
   }
 

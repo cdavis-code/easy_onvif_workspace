@@ -7,6 +7,7 @@ import 'package:dio/dio.dart';
 import 'package:easy_onvif/onvif.dart';
 
 import 'package:easy_onvif/node.dart';
+
 import 'onvif_api_core.dart';
 
 /// Node.js-flavored ONVIF JS API.
@@ -31,9 +32,8 @@ class NodeOnvifApi extends OnvifApiCore {
 
       await probe.probe();
 
-      return <JSObject>[
-        for (final m in probe.matches) convertProbeMatch(m),
-      ].toJS;
+      return <JSObject>[for (final m in probe.matches) convertProbeMatch(m)]
+          .toJS;
     })().toJS;
   }
 

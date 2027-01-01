@@ -130,7 +130,11 @@ class DeviceService implements OnvifService {
             namespaceUri: Xmlns.tds,
             nest: () {
               b.element('DateTimeType', namespaceUri: Xmlns.tt, nest: 'NTP');
-              b.element('DaylightSavings', namespaceUri: Xmlns.tt, nest: 'false');
+              b.element(
+                'DaylightSavings',
+                namespaceUri: Xmlns.tt,
+                nest: 'false',
+              );
               b.element(
                 'TimeZone',
                 namespaceUri: Xmlns.tt,
@@ -185,7 +189,11 @@ class DeviceService implements OnvifService {
               'Service',
               namespaceUri: Xmlns.tds,
               nest: () {
-                b.element('Namespace', namespaceUri: Xmlns.tds, nest: namespace);
+                b.element(
+                  'Namespace',
+                  namespaceUri: Xmlns.tds,
+                  nest: namespace,
+                );
                 b.element('XAddr', namespaceUri: Xmlns.tds, nest: xAddr);
                 b.element(
                   'Version',
@@ -241,7 +249,11 @@ class DeviceService implements OnvifService {
                         namespaceUri: Xmlns.tt,
                         nest: 'true',
                       );
-                      b.element('RTP_TCP', namespaceUri: Xmlns.tt, nest: 'true');
+                      b.element(
+                        'RTP_TCP',
+                        namespaceUri: Xmlns.tt,
+                        nest: 'true',
+                      );
                       b.element(
                         'RTP_RTSP_TCP',
                         namespaceUri: Xmlns.tt,
@@ -293,7 +305,7 @@ class DeviceService implements OnvifService {
 
   /// Writes the Recording/Search/Replay capability entries nested under
   /// `tt:Extension` (the shape the ENP1A14 fixture uses).
-  void _writeCapabilityExtension(XmlBuilder b, String host) {
+  void _writeCapabilityExtension(XmlNodeBuilder b, String host) {
     if (settings.services.recording) {
       b.element(
         'Recording',
@@ -533,8 +545,16 @@ class DeviceService implements OnvifService {
               'User',
               namespaceUri: Xmlns.tds,
               nest: () {
-                b.element('Username', namespaceUri: Xmlns.tt, nest: user.username);
-                b.element('UserLevel', namespaceUri: Xmlns.tt, nest: user.level);
+                b.element(
+                  'Username',
+                  namespaceUri: Xmlns.tt,
+                  nest: user.username,
+                );
+                b.element(
+                  'UserLevel',
+                  namespaceUri: Xmlns.tt,
+                  nest: user.level,
+                );
               },
             );
           }
@@ -637,7 +657,7 @@ class DeviceService implements OnvifService {
   /// The token of the single (simulated) storage configuration.
   static const _storageToken = 'StorageToken_1';
 
-  void _writeStorageConfiguration(XmlBuilder b, {required String element}) {
+  void _writeStorageConfiguration(XmlNodeBuilder b, {required String element}) {
     b.element(
       element,
       namespaceUri: Xmlns.tds,
@@ -784,7 +804,7 @@ class DeviceService implements OnvifService {
 
   // ── Helpers ──────────────────────────────────────────────────────────────
 
-  void _writeTime(XmlBuilder b, DateTime dt) {
+  void _writeTime(XmlNodeBuilder b, DateTime dt) {
     b.element(
       'Time',
       namespaceUri: Xmlns.tt,
@@ -796,7 +816,7 @@ class DeviceService implements OnvifService {
     );
   }
 
-  void _writeDate(XmlBuilder b, DateTime dt) {
+  void _writeDate(XmlNodeBuilder b, DateTime dt) {
     b.element(
       'Date',
       namespaceUri: Xmlns.tt,
@@ -808,7 +828,7 @@ class DeviceService implements OnvifService {
     );
   }
 
-  void _writeVersion(XmlBuilder b, {int major = 2, int minor = 60}) {
+  void _writeVersion(XmlNodeBuilder b, {int major = 2, int minor = 60}) {
     b.element('Major', namespaceUri: Xmlns.tt, nest: '$major');
     b.element('Minor', namespaceUri: Xmlns.tt, nest: '$minor');
   }

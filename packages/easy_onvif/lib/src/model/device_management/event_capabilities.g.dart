@@ -8,7 +8,11 @@ part of 'event_capabilities.dart';
 
 EventCapabilities _$EventCapabilitiesFromJson(Map<String, dynamic> json) =>
     EventCapabilities(
-      OnvifUtil.stringMappedFromXml(json['XAddr'] as Map<String, dynamic>),
+      json['XAddr'] == null
+          ? null
+          : OnvifUtil.stringMappedFromXml(
+              json['XAddr'] as Map<String, dynamic>,
+            ),
     );
 
 Map<String, dynamic> _$EventCapabilitiesToJson(EventCapabilities instance) =>

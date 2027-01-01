@@ -4,7 +4,7 @@ import 'package:xml/xml.dart';
 import 'transport.dart';
 
 class MediaCommon {
-  static XmlBuilder get builder => Transport.builder;
+  static XmlNodeBuilder get builder => Transport.builder;
 
   /// XML for the [getMetadataConfigurationOptions]
   static XmlDocumentFragment getMetadataConfigurationOptions({
@@ -18,9 +18,8 @@ class MediaCommon {
         builder.namespaceUri(null, namespace);
 
         if (configurationToken != null) {
-          ReferenceToken(
-            configurationToken,
-          ).buildXml(builder, tag: 'ConfigurationToken');
+          ReferenceToken(configurationToken)
+              .buildXml(builder, tag: 'ConfigurationToken');
         }
 
         if (profileToken != null) {
@@ -44,9 +43,8 @@ class MediaCommon {
         builder.namespaceUri(null, namespace);
 
         if (configurationToken != null) {
-          ReferenceToken(
-            configurationToken,
-          ).buildXml(builder, tag: 'ConfigurationToken');
+          ReferenceToken(configurationToken)
+              .buildXml(builder, tag: 'ConfigurationToken');
         }
 
         if (profileToken != null) {

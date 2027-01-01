@@ -63,9 +63,8 @@ class Search extends Operation {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return FindRecordingsResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).searchToken;
+    return FindRecordingsResponse.fromJson(responseEnvelope.body.response!)
+        .searchToken;
   }
 
   /// GetRecordingSearchResults acquires the results from a recording search
@@ -157,8 +156,7 @@ class Search extends Operation {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return GetRecordingSummaryResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).summary;
+    return GetRecordingSummaryResponse.fromJson(responseEnvelope.body.response!)
+        .summary;
   }
 }

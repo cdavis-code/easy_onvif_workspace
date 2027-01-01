@@ -25,9 +25,9 @@ class OnvifUtil {
 
     transformer.parse(xmlEnvelope.toXmlString());
 
-    final rootMap =
-        json.decode(transformer.toBadgerfish(useLocalNameForNodes: true))
-            as Map<String, dynamic>;
+    final rootMap = json.decode(
+      transformer.toBadgerfish(useLocalNameForNodes: true),
+    ) as Map<String, dynamic>;
 
     if (!rootMap.containsKey('Envelope')) throw Exception();
 

@@ -71,7 +71,7 @@ class RelayOutputSettings implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'Properties',
     String? namespace,
   }) => builder.element(

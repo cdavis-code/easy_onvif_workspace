@@ -50,7 +50,7 @@ class RecordingConfiguration implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'RecordingConfiguration',
     String? namespace = Xmlns.tt,
   }) => builder.element(

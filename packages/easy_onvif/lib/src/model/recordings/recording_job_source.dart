@@ -5,6 +5,7 @@ import 'package:easy_onvif/soap.dart' show Xmlns;
 import 'package:easy_onvif/util.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:xml/xml.dart';
+
 import 'source_token.dart';
 import 'track.dart';
 
@@ -62,7 +63,7 @@ class RecordingJobSource implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'Source',
     String? namespace = Xmlns.trc,
   }) => builder.element(

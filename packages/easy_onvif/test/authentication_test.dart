@@ -34,7 +34,7 @@ void main() {
     });
 
     test('generate valid security header', () {
-      final builder = XmlBuilder();
+      final builder = XmlNodeBuilder();
 
       final jsonTransformer = Xml2Json();
 

@@ -28,7 +28,7 @@ class PrefixedIpv6Address extends PrefixedIpAddress implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'IPv4Address',
     String? namespace = Xmlns.tds,
   }) => builder.element(

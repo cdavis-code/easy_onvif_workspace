@@ -7,7 +7,7 @@ import 'transport.dart';
 import 'xmlns.dart';
 
 class MediaRequest {
-  static XmlBuilder get builder => Transport.builder;
+  static XmlNodeBuilder get builder => Transport.builder;
 
   /// XML for the [getAudioSources]
   static XmlDocumentFragment getAudioSources() =>
@@ -26,9 +26,8 @@ class MediaRequest {
       nest: () {
         builder.namespaceUri(null, Xmlns.trt);
 
-        ReferenceToken(
-          configurationToken,
-        ).buildXml(builder, tag: 'ConfigurationToken');
+        ReferenceToken(configurationToken)
+            .buildXml(builder, tag: 'ConfigurationToken');
       },
     );
 

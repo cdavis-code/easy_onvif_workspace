@@ -5,7 +5,7 @@ import 'transport.dart';
 import 'xmlns.dart';
 
 class ImagingRequest {
-  static XmlBuilder get builder => Transport.builder;
+  static XmlNodeBuilder get builder => Transport.builder;
 
   /// XML for the [getCurrentPreset], requires a [videoSourceToken]
   static XmlDocumentFragment getCurrentPreset(String videoSourceToken) {
@@ -14,9 +14,8 @@ class ImagingRequest {
       nest: () {
         Transport.builder.namespaceUri(null, Xmlns.timg);
 
-        ReferenceToken(
-          videoSourceToken,
-        ).buildXml(builder, tag: 'VideoSourceToken');
+        ReferenceToken(videoSourceToken)
+            .buildXml(builder, tag: 'VideoSourceToken');
       },
     );
 
@@ -30,9 +29,8 @@ class ImagingRequest {
       nest: () {
         Transport.builder.namespaceUri(null, Xmlns.timg);
 
-        ReferenceToken(
-          videoSourceToken,
-        ).buildXml(builder, tag: 'VideoSourceToken');
+        ReferenceToken(videoSourceToken)
+            .buildXml(builder, tag: 'VideoSourceToken');
       },
     );
 
@@ -50,9 +48,8 @@ class ImagingRequest {
       nest: () {
         Transport.builder.namespaceUri(null, Xmlns.timg);
 
-        ReferenceToken(
-          videoSourceToken,
-        ).buildXml(builder, tag: 'VideoSourceToken');
+        ReferenceToken(videoSourceToken)
+            .buildXml(builder, tag: 'VideoSourceToken');
       },
     );
 
@@ -69,9 +66,8 @@ class ImagingRequest {
       nest: () {
         Transport.builder.namespaceUri(null, Xmlns.timg);
 
-        ReferenceToken(
-          videoSourceToken,
-        ).buildXml(builder, tag: 'VideoSourceToken');
+        ReferenceToken(videoSourceToken)
+            .buildXml(builder, tag: 'VideoSourceToken');
 
         ReferenceToken(videoSourceToken).buildXml(builder, tag: 'PresetToken');
       },

@@ -102,24 +102,19 @@ class DeviceManagement extends Operation with UiLoggy {
   }) async {
     loggy.debug('getCapabilities');
 
-    final responseEnvelope =
-        await requestFunction(
-              uri,
-              soap.Body(
-                request: DeviceManagementRequest.capabilities(
-                  capabilityCategory.value,
-                ),
-              ),
-            )
-            as Envelope;
+    final responseEnvelope = await requestFunction(
+      uri,
+      soap.Body(
+        request: DeviceManagementRequest.capabilities(capabilityCategory.value),
+      ),
+    ) as Envelope;
 
     if (responseEnvelope.body.hasFault) {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return GetCapabilitiesResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).capabilities;
+    return GetCapabilitiesResponse.fromJson(responseEnvelope.body.response!)
+        .capabilities;
   }
 
   /// This operation gets the dynamic DNS settings from a device. If the device
@@ -140,9 +135,8 @@ class DeviceManagement extends Operation with UiLoggy {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return GetDynamicDnsResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).dynamicDnsInformation;
+    return GetDynamicDnsResponse.fromJson(responseEnvelope.body.response!)
+        .dynamicDnsInformation;
   }
 
   /// This operation gets basic device information from the device.
@@ -183,9 +177,8 @@ class DeviceManagement extends Operation with UiLoggy {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return GetDiscoveryModeResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).discoveryMode;
+    return GetDiscoveryModeResponse.fromJson(responseEnvelope.body.response!)
+        .discoveryMode;
   }
 
   /// This operation gets the DNS settings from a device. The device shall
@@ -204,9 +197,8 @@ class DeviceManagement extends Operation with UiLoggy {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return GetDnsResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).dnsInformation;
+    return GetDnsResponse.fromJson(responseEnvelope.body.response!)
+        .dnsInformation;
   }
 
   /// This operation lists all existing geo location configurations for the device.
@@ -224,9 +216,8 @@ class DeviceManagement extends Operation with UiLoggy {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return GetGeoLocationResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).location;
+    return GetGeoLocationResponse.fromJson(responseEnvelope.body.response!)
+        .location;
   }
 
   /// This operation is used by an endpoint to get the hostname from a device.
@@ -246,9 +237,8 @@ class DeviceManagement extends Operation with UiLoggy {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return GetHostnameResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).hostnameInformation;
+    return GetHostnameResponse.fromJson(responseEnvelope.body.response!)
+        .hostnameInformation;
   }
 
   /// This operation gets the IP address filter settings from a device. If the
@@ -267,9 +257,8 @@ class DeviceManagement extends Operation with UiLoggy {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return GetIpAddressFilterResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).ipAddressFilter;
+    return GetIpAddressFilterResponse.fromJson(responseEnvelope.body.response!)
+        .ipAddressFilter;
   }
 
   /// This operation gets defined network protocols from a device. The device
@@ -289,9 +278,8 @@ class DeviceManagement extends Operation with UiLoggy {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return GetNetworkProtocolsResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).networkProtocols;
+    return GetNetworkProtocolsResponse.fromJson(responseEnvelope.body.response!)
+        .networkProtocols;
   }
 
   /// This operation gets the NTP settings from a device. If the device supports
@@ -311,9 +299,8 @@ class DeviceManagement extends Operation with UiLoggy {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return GetNtpResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).ntpInformation;
+    return GetNtpResponse.fromJson(responseEnvelope.body.response!)
+        .ntpInformation;
   }
 
   /// Returns the capabilities of the device service. The result is returned in
@@ -343,22 +330,19 @@ class DeviceManagement extends Operation with UiLoggy {
   Future<List<Service>> getServices({bool includeCapability = false}) async {
     loggy.debug('getServices');
 
-    final responseEnvelope =
-        await requestFunction(
-              uri,
-              soap.Body(
-                request: DeviceManagementRequest.getServices(includeCapability),
-              ),
-            )
-            as Envelope;
+    final responseEnvelope = await requestFunction(
+      uri,
+      soap.Body(
+        request: DeviceManagementRequest.getServices(includeCapability),
+      ),
+    ) as Envelope;
 
     if (responseEnvelope.body.hasFault) {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return GetServicesResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).services;
+    return GetServicesResponse.fromJson(responseEnvelope.body.response!)
+        .services;
   }
 
   /// This operation retrieves the Storage configuration associated with the
@@ -464,9 +448,8 @@ class DeviceManagement extends Operation with UiLoggy {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return GetSystemLogResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).systemLog;
+    return GetSystemLogResponse.fromJson(responseEnvelope.body.response!)
+        .systemLog;
   }
 
   /// This operation gets arbitrary device diagnostics information from the
@@ -584,9 +567,8 @@ class DeviceManagement extends Operation with UiLoggy {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return SystemRebootResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).message;
+    return SystemRebootResponse.fromJson(responseEnvelope.body.response!)
+        .message;
   }
 
   /// Access Class: READ_SYSTEM
@@ -643,9 +625,8 @@ class DeviceManagement extends Operation with UiLoggy {
       throw Exception(responseEnvelope.body.fault.toString());
     }
 
-    return GetRelayOutputsResponse.fromJson(
-      responseEnvelope.body.response!,
-    ).relayOutputs;
+    return GetRelayOutputsResponse.fromJson(responseEnvelope.body.response!)
+        .relayOutputs;
   }
 
   /// This operation sets the state of a relay output.

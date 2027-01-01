@@ -1,6 +1,6 @@
 import 'package:collection/collection.dart';
 import 'package:easy_onvif/probe.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DataClass extends StatelessWidget {
   const DataClass({
@@ -46,52 +46,50 @@ class DataClass extends StatelessWidget {
             DataColumn(label: Text('Hardware')),
           ],
           // Main logic and code for getting data and showing it in table rows.
-          rows:
-              dataList
-                  .mapIndexed(
-                    (index, device) => DataRow(
-                      color:
-                          selected == index
-                              ? WidgetStateProperty.resolveWith(
-                                (states) => Colors.orange.shade400,
-                              )
-                              : null,
-                      selected: selected == index,
-                      onSelectChanged: (bool? isSelected) {
-                        onSelectChanged(index);
-                      },
-                      cells: [
-                        DataCell(
-                          Text(
-                            device.name,
-                            style: const TextStyle(
-                              fontSize: 25,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
+          rows: dataList
+              .mapIndexed(
+                (index, device) => DataRow(
+                  color: selected == index
+                      ? WidgetStateProperty.resolveWith(
+                          (states) => Colors.orange.shade400,
+                        )
+                      : null,
+                  selected: selected == index,
+                  onSelectChanged: (bool? isSelected) {
+                    onSelectChanged(index);
+                  },
+                  cells: [
+                    DataCell(
+                      Text(
+                        device.name,
+                        style: const TextStyle(
+                          fontSize: 25,
+                          fontWeight: FontWeight.w500,
                         ),
-                        DataCell(
-                          Text(
-                            Uri.parse(device.xAddr).host,
-                            style: const TextStyle(
-                              fontSize: 25,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                        DataCell(
-                          Text(
-                            device.hardware,
-                            style: const TextStyle(
-                              fontSize: 25,
-                              fontWeight: FontWeight.w500,
-                            ),
-                          ),
-                        ),
-                      ],
+                      ),
                     ),
-                  )
-                  .toList(),
+                    DataCell(
+                      Text(
+                        Uri.parse(device.xAddr).host,
+                        style: const TextStyle(
+                          fontSize: 25,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                    DataCell(
+                      Text(
+                        device.hardware,
+                        style: const TextStyle(
+                          fontSize: 25,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              )
+              .toList(),
         ),
       ),
     );

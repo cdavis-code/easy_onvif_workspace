@@ -60,15 +60,16 @@ class NodeFetchAdapter implements HttpClientAdapter {
       );
     }
 
-    final responsePromise =
-        fetchFn.callAsFunction(jsGlobal, options.uri.toString().toJS, init)
-            as JSPromise;
+    final responsePromise = fetchFn.callAsFunction(
+      jsGlobal,
+      options.uri.toString().toJS,
+      init,
+    ) as JSPromise;
 
     final response = (await responsePromise.toDart) as JSObject;
 
-    final statusCode = (response.getProperty<JSNumber>(
-      'status'.toJS,
-    )).toDartInt;
+    final statusCode = (response.getProperty<JSNumber>('status'.toJS))
+        .toDartInt;
     final statusText = response
         .getProperty<JSString?>('statusText'.toJS)
         ?.toDart;

@@ -10,7 +10,7 @@ class UsernameToken implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'UsernameToken',
     String? namespace,
   }) => builder.element(
@@ -21,8 +21,7 @@ class UsernameToken implements XmlSerializable {
       builder.element(
         'Password',
         attributes: {
-          'Type':
-              'http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordDigest',
+          'Type': 'http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-username-token-profile-1.0#PasswordDigest',
         },
         nest: authorization.digest,
       );
@@ -30,8 +29,7 @@ class UsernameToken implements XmlSerializable {
       builder.element(
         'Nonce',
         attributes: {
-          'EncodingType':
-              'http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-soap-message-security-1.0#Base64Binary',
+          'EncodingType': 'http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-soap-message-security-1.0#Base64Binary',
         },
         nest: authorization.nonce.toBase64(),
       );

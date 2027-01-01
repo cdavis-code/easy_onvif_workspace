@@ -402,7 +402,7 @@ class PtzService implements OnvifService {
     return (pan, tilt, zoom);
   }
 
-  void _writePtzConfiguration(XmlBuilder b) {
+  void _writePtzConfiguration(XmlNodeBuilder b) {
     b.element(
       'PTZConfiguration',
       namespaceUri: Xmlns.tptz,
@@ -450,7 +450,11 @@ class PtzService implements OnvifService {
               'Range',
               namespaceUri: Xmlns.tt,
               nest: () {
-                b.element('URI', namespaceUri: Xmlns.tt, nest: _zoomPositionSpace);
+                b.element(
+                  'URI',
+                  namespaceUri: Xmlns.tt,
+                  nest: _zoomPositionSpace,
+                );
                 _writeRange(b, 0, 1, includeY: false);
               },
             );
@@ -460,7 +464,12 @@ class PtzService implements OnvifService {
     );
   }
 
-  void _writeRange(XmlBuilder b, num minX, num maxX, {required bool includeY}) {
+  void _writeRange(
+    XmlNodeBuilder b,
+    num minX,
+    num maxX, {
+    required bool includeY,
+  }) {
     b.element(
       'XRange',
       namespaceUri: Xmlns.tt,
@@ -482,7 +491,7 @@ class PtzService implements OnvifService {
   }
 
   void _writeSpace2D(
-    XmlBuilder b,
+    XmlNodeBuilder b,
     String tag,
     String uri,
     num minX,
@@ -515,7 +524,13 @@ class PtzService implements OnvifService {
     );
   }
 
-  void _writeSpace1D(XmlBuilder b, String tag, String uri, num min, num max) {
+  void _writeSpace1D(
+    XmlNodeBuilder b,
+    String tag,
+    String uri,
+    num min,
+    num max,
+  ) {
     b.element(
       tag,
       namespaceUri: Xmlns.tt,

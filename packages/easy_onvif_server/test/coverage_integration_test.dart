@@ -23,9 +23,7 @@ void main() {
       config: config,
       hardware: StubHardwareAdapter(),
       streamBackend: StubStreamBackend(urlFor: config.rtspUrl),
-      settings: const ServerSettings(
-        media: MediaSettings(audioEnabled: true),
-      ),
+      settings: const ServerSettings(media: MediaSettings(audioEnabled: true)),
     );
 
     await device.start();

@@ -580,9 +580,8 @@ JSObject _createReplayService(int handle) {
 
 JSPromise<JSObject> _deviceMgmtGetDeviceInformation(int handle) {
   return (() async {
-    final info = await _requireHandle(
-      handle,
-    ).deviceManagement.getDeviceInformation();
+    final info = await _requireHandle(handle).deviceManagement
+        .getDeviceInformation();
     return <String, dynamic>{
           'manufacturer': info.manufacturer,
           'model': info.model,
@@ -596,9 +595,8 @@ JSPromise<JSObject> _deviceMgmtGetDeviceInformation(int handle) {
 
 JSPromise<JSObject> _deviceMgmtGetServiceCapabilities(int handle) {
   return (() async {
-    final caps = await _requireHandle(
-      handle,
-    ).deviceManagement.getServiceCapabilities();
+    final caps = await _requireHandle(handle).deviceManagement
+        .getServiceCapabilities();
     return _toJsonJs(caps);
   })().toJS;
 }
@@ -608,27 +606,24 @@ JSPromise<JSArray<JSObject>> _deviceMgmtGetServices(
   bool includeCapability,
 ) {
   return (() async {
-    final services = await _requireHandle(
-      handle,
-    ).deviceManagement.getServices(includeCapability: includeCapability);
+    final services = await _requireHandle(handle).deviceManagement
+        .getServices(includeCapability: includeCapability);
     return _toListJs(services);
   })().toJS;
 }
 
 JSPromise<JSObject> _deviceMgmtGetCapabilities(int handle) {
   return (() async {
-    final caps = await _requireHandle(
-      handle,
-    ).deviceManagement.getCapabilities();
+    final caps = await _requireHandle(handle).deviceManagement
+        .getCapabilities();
     return _toJsonJs(caps);
   })().toJS;
 }
 
 JSPromise<JSObject> _deviceMgmtGetHostname(int handle) {
   return (() async {
-    final hostname = await _requireHandle(
-      handle,
-    ).deviceManagement.getHostname();
+    final hostname = await _requireHandle(handle).deviceManagement
+        .getHostname();
     return _toJsonJs(hostname);
   })().toJS;
 }
@@ -649,9 +644,8 @@ JSPromise<JSObject> _deviceMgmtGetNTP(int handle) {
 
 JSPromise<JSObject> _deviceMgmtGetSystemDateAndTime(int handle) {
   return (() async {
-    final dt = await _requireHandle(
-      handle,
-    ).deviceManagement.getSystemDateAndTime();
+    final dt = await _requireHandle(handle).deviceManagement
+        .getSystemDateAndTime();
     return <String, dynamic>{
           'dateTimeType': dt.dateTimeType,
           'daylightSavings': dt.daylightSavings,
@@ -678,9 +672,8 @@ JSPromise _deviceMgmtSystemReboot(int handle) {
 
 JSPromise<JSString> _deviceMgmtGetDiscoveryMode(int handle) {
   return (() async {
-    final mode = await _requireHandle(
-      handle,
-    ).deviceManagement.getDiscoveryMode();
+    final mode = await _requireHandle(handle).deviceManagement
+        .getDiscoveryMode();
     return mode.toJS;
   })().toJS;
 }
@@ -728,27 +721,24 @@ JSPromise<JSObject> _mediaGetSnapshotUri(int handle, String profileToken) {
 
 JSPromise<JSObject> _mediaGetMetadataConfiguration(int handle, String token) {
   return (() async {
-    final config = await _requireHandle(
-      handle,
-    ).media.getMetadataConfiguration(token);
+    final config = await _requireHandle(handle).media
+        .getMetadataConfiguration(token);
     return _toJsonJs(config);
   })().toJS;
 }
 
 JSPromise<JSArray<JSObject>> _mediaGetMetadataConfigurations(int handle) {
   return (() async {
-    final configs = await _requireHandle(
-      handle,
-    ).media.getMetadataConfigurations();
+    final configs = await _requireHandle(handle).media
+        .getMetadataConfigurations();
     return _toListJs(configs);
   })().toJS;
 }
 
 JSPromise<JSObject> _mediaGetSnapshotUri2(int handle, String profileToken) {
   return (() async {
-    final uri = await _requireHandle(
-      handle,
-    ).media.getSnapshotUri2(profileToken);
+    final uri = await _requireHandle(handle).media
+        .getSnapshotUri2(profileToken);
     return _toJsonJs(uri);
   })().toJS;
 }
@@ -789,9 +779,8 @@ JSPromise<JSObject> _ptzGetConfiguration(int handle, String token) {
 
 JSPromise<JSObject> _ptzGetConfigurationOptions(int handle, String token) {
   return (() async {
-    final opts = await _requireHandle(
-      handle,
-    ).ptz.getConfigurationOptions(token);
+    final opts = await _requireHandle(handle).ptz
+        .getConfigurationOptions(token);
     return _toJsonJs(opts);
   })().toJS;
 }
@@ -862,9 +851,8 @@ JSPromise _imagingMove(int handle, JSObject options) {
 
 JSPromise<JSObject> _imagingGetStatus(int handle, String videoSourceToken) {
   return (() async {
-    final status = await _requireHandle(
-      handle,
-    ).imaging.getStatus(videoSourceToken);
+    final status = await _requireHandle(handle).imaging
+        .getStatus(videoSourceToken);
     return _toJsonJs(status);
   })().toJS;
 }
@@ -894,9 +882,8 @@ JSPromise<JSObject> _searchGetRecordingSummary(int handle) {
 
 JSPromise<JSString> _searchFindRecordings(int handle, int keepAliveTime) {
   return (() async {
-    final searchToken = await _requireHandle(
-      handle,
-    ).search.findRecordings(keepAliveTime: keepAliveTime);
+    final searchToken = await _requireHandle(handle).search
+        .findRecordings(keepAliveTime: keepAliveTime);
     return searchToken.toJS;
   })().toJS;
 }
@@ -912,9 +899,8 @@ JSPromise<JSObject> _searchFindEvents(int handle, JSObject options) {
 
 JSPromise<JSObject> _recordingsGetServiceCapabilities(int handle) {
   return (() async {
-    final caps = await _requireHandle(
-      handle,
-    ).recordings.getServiceCapabilities();
+    final caps = await _requireHandle(handle).recordings
+        .getServiceCapabilities();
     return _toJsonJs(caps);
   })().toJS;
 }

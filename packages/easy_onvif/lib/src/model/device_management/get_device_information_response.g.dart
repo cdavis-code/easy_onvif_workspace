@@ -13,11 +13,21 @@ GetDeviceInformationResponse _$GetDeviceInformationResponseFromJson(
     json['Manufacturer'] as Map<String, dynamic>?,
   ),
   OnvifUtil.nullableStringMappedFromXml(json['Model'] as Map<String, dynamic>?),
-  OnvifUtil.stringMappedFromXml(
-    json['FirmwareVersion'] as Map<String, dynamic>,
-  ),
-  OnvifUtil.stringMappedFromXml(json['SerialNumber'] as Map<String, dynamic>),
-  OnvifUtil.stringMappedFromXml(json['HardwareId'] as Map<String, dynamic>),
+  json['FirmwareVersion'] == null
+      ? null
+      : OnvifUtil.stringMappedFromXml(
+          json['FirmwareVersion'] as Map<String, dynamic>,
+        ),
+  json['SerialNumber'] == null
+      ? null
+      : OnvifUtil.stringMappedFromXml(
+          json['SerialNumber'] as Map<String, dynamic>,
+        ),
+  json['HardwareId'] == null
+      ? null
+      : OnvifUtil.stringMappedFromXml(
+          json['HardwareId'] as Map<String, dynamic>,
+        ),
 );
 
 Map<String, dynamic> _$GetDeviceInformationResponseToJson(

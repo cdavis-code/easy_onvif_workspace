@@ -55,7 +55,7 @@ class RecordingSourceInformation implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'Source',
     String? namespace = Xmlns.tt,
   }) => Transport.builder.element(

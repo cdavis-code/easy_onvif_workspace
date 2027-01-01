@@ -15,12 +15,16 @@ RecordingInformation _$RecordingInformationFromJson(
   source: RecordingSourceInformation.fromJson(
     json['Source'] as Map<String, dynamic>,
   ),
-  earliestRecording: OnvifUtil.mappedToStdDateTime(
-    json['EarliestRecording'] as Map<String, dynamic>,
-  ),
-  latestRecording: OnvifUtil.mappedToStdDateTime(
-    json['LatestRecording'] as Map<String, dynamic>,
-  ),
+  earliestRecording: json['EarliestRecording'] == null
+      ? null
+      : OnvifUtil.mappedToStdDateTime(
+          json['EarliestRecording'] as Map<String, dynamic>,
+        ),
+  latestRecording: json['LatestRecording'] == null
+      ? null
+      : OnvifUtil.mappedToStdDateTime(
+          json['LatestRecording'] as Map<String, dynamic>,
+        ),
   content: OnvifUtil.stringMappedFromXml(
     json['Content'] as Map<String, dynamic>,
   ),

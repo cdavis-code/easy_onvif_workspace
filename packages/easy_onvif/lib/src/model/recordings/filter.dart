@@ -32,7 +32,7 @@ class Filter implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'Filter',
     String? namespace = Xmlns.tt,
   }) => builder.element(

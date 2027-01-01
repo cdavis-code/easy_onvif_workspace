@@ -35,7 +35,7 @@ class StreamSetup implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'StreamSetup',
     String? namespace = Xmlns.trt,
   }) => builder.element(

@@ -88,8 +88,7 @@ class OnvifCreateUsersDeviceManagementCommand extends OnvifHelperCommand {
         'users-file',
         abbr: 'f',
         valueHelp: 'yaml or json file path',
-        help:
-            'The path to the file that lists users to be created, cannot be used with other options.',
+        help: 'The path to the file that lists users to be created, cannot be used with other options.',
       )
       ..addOption(
         'username',
@@ -179,8 +178,7 @@ class OnvifDeleteUsersDeviceManagementCommand extends OnvifHelperCommand {
         'users-file',
         abbr: 'f',
         valueHelp: 'yaml or json file path',
-        help:
-            'The path to the file that lists users to be created, cannot be used with other options.',
+        help: 'The path to the file that lists users to be created, cannot be used with other options.',
       )
       ..addOption(
         'username',
@@ -211,9 +209,9 @@ class OnvifDeleteUsersDeviceManagementCommand extends OnvifHelperCommand {
       }
 
       users.addAll(
-        (loadYaml(File(argResults!['users-file']).readAsStringSync())
-                as YamlList)
-            .map((userJson) => userJson.toString()),
+        (loadYaml(
+          File(argResults!['users-file']).readAsStringSync(),
+        ) as YamlList).map((userJson) => userJson.toString()),
       );
     }
 
@@ -516,8 +514,7 @@ class OnvifGetServicesDeviceManagementCommand extends OnvifHelperCommand {
       'include-capability',
       abbr: 'i',
       defaultsTo: false,
-      help:
-          'Indicates if the service capabilities (untyped) should be included in the response.',
+      help: 'Indicates if the service capabilities (untyped) should be included in the response.',
     );
   }
 
@@ -607,8 +604,7 @@ class OnvifGetStorageConfigurationsDeviceManagementCommand
 class OnvifGetSystemDateAndTimeDeviceManagementCommand
     extends OnvifHelperCommand {
   @override
-  String get description =>
-      '''This operation gets the device system date and time. The device shall support the return of the daylight saving setting and of the manual system date and time (if applicable) or indication of NTP time (if applicable) through the GetSystemDateAndTime command.
+  String get description => '''This operation gets the device system date and time. The device shall support the return of the daylight saving setting and of the manual system date and time (if applicable) or indication of NTP time (if applicable) through the GetSystemDateAndTime command.
 
 A device shall provide the UTCDateTime information.''';
 
@@ -978,8 +974,7 @@ class OnvifSetRelayOutputSettingsDeviceManagementCommand
       ..addOption(
         'json-file',
         abbr: 'f',
-        help:
-            'Path to a JSON file containing the RelayOutputSettings (Mode, DelayTime, IdleState).',
+        help: 'Path to a JSON file containing the RelayOutputSettings (Mode, DelayTime, IdleState).',
       );
   }
 
@@ -1055,8 +1050,7 @@ class OnvifDeleteGeoLocationDeviceManagementCommand extends OnvifHelperCommand {
     argParser.addOption(
       'json-file',
       abbr: 'f',
-      help:
-          'Path to a JSON file containing a list of LocationEntity objects to delete.',
+      help: 'Path to a JSON file containing a list of LocationEntity objects to delete.',
     );
   }
 
@@ -1223,8 +1217,7 @@ class OnvifSetDynamicDnsDeviceManagementCommand extends OnvifHelperCommand {
     argParser.addOption(
       'json-file',
       abbr: 'f',
-      help:
-          'Path to a JSON file containing the DynamicDnsInformation configuration.',
+      help: 'Path to a JSON file containing the DynamicDnsInformation configuration.',
     );
   }
 

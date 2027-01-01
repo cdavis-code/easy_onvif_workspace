@@ -1,7 +1,7 @@
 name: easy_onvif_workspace
 
 environment:
-  sdk: ^3.10.3
+  sdk: ^3.14.0
 
 workspace:
   - packages/easy_onvif
@@ -10,7 +10,7 @@ workspace:
   - packages/easy_onvif_mcp
 
 dev_dependencies:
-  melos: ^8.2.2
+  melos: ^8.11.1
 
 melos:
   packages:

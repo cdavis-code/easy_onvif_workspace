@@ -33,7 +33,7 @@ class Vector1D implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'Vector1D',
     String? namespace = Xmlns.tt,
   }) => builder.element(

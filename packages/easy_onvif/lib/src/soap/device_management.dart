@@ -6,7 +6,7 @@ import 'transport.dart';
 import 'xmlns.dart';
 
 class DeviceManagementRequest {
-  static XmlBuilder get builder => Transport.builder;
+  static XmlNodeBuilder get builder => Transport.builder;
 
   /// XML for the [createUsers]
   static XmlDocumentFragment createUsers(List<User> users) {

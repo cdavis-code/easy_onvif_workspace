@@ -38,9 +38,9 @@ class AnalyticsCapabilities {
   factory AnalyticsCapabilities.fromJson(Map<String, dynamic> json) =>
       _$AnalyticsCapabilitiesFromJson(json);
 
-  Map<String, dynamic> toJson() => _$AnalyticsCapabilitiesToJson(
-    this,
-  ).convertFieldsToXmlMap(_xmlMappedFields);
+  Map<String, dynamic> toJson() =>
+      _$AnalyticsCapabilitiesToJson(this)
+          .convertFieldsToXmlMap(_xmlMappedFields);
 
   @override
   String toString() => json.encode(toJson());

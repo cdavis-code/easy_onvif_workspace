@@ -66,8 +66,7 @@ class OnvifAbsoluteMovePtzCommand extends OnvifHelperCommand {
         abbr: 't',
         valueHelp: 'token',
         mandatory: true,
-        help:
-            'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
+        help: 'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
       )
       ..addOption(
         'pan-tilt-x',
@@ -154,8 +153,7 @@ class OnvifContinuousMovePtzCommand extends OnvifHelperCommand {
         abbr: 't',
         valueHelp: 'token',
         mandatory: true,
-        help:
-            'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
+        help: 'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
       )
       ..addOption(
         'pan-tilt-x',
@@ -181,8 +179,7 @@ class OnvifContinuousMovePtzCommand extends OnvifHelperCommand {
         'timeout',
         mandatory: false,
         valueHelp: 'int',
-        help:
-            'The timeout parameter specifies how long the PTZ node continues to move.',
+        help: 'The timeout parameter specifies how long the PTZ node continues to move.',
       );
   }
 
@@ -237,8 +234,7 @@ class OnvifGetCompatibleConfigurationsPtzCommand extends OnvifHelperCommand {
       abbr: 't',
       valueHelp: 'token',
       mandatory: true,
-      help:
-          'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
+      help: 'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
     );
   }
 
@@ -333,8 +329,7 @@ class OnvifGetConfigurationOptionsPtzCommand extends OnvifHelperCommand {
       abbr: 't',
       valueHelp: 'token',
       mandatory: true,
-      help:
-          'Token of an existing configuration that the options are intended for.',
+      help: 'Token of an existing configuration that the options are intended for.',
     );
   }
 
@@ -411,8 +406,7 @@ class OnvifGetPresetTourPtzCommand extends OnvifHelperCommand {
         abbr: 't',
         valueHelp: 'token',
         mandatory: true,
-        help:
-            'A reference to the MediaProfile where the operation should take place.',
+        help: 'A reference to the MediaProfile where the operation should take place.',
       )
       ..addOption(
         'preset-tour-token',
@@ -454,8 +448,7 @@ class OnvifGetPresetToursPtzCommand extends OnvifHelperCommand {
       abbr: 't',
       valueHelp: 'token',
       mandatory: true,
-      help:
-          'A reference to the MediaProfile where the operation should take place.',
+      help: 'A reference to the MediaProfile where the operation should take place.',
     );
   }
 
@@ -493,8 +486,7 @@ class OnvifGetPresetsPtzCommand extends OnvifHelperCommand {
         abbr: 't',
         valueHelp: 'token',
         mandatory: true,
-        help:
-            'A reference to the MediaProfile where the operation should take place.',
+        help: 'A reference to the MediaProfile where the operation should take place.',
       )
       ..addOption(
         'limit',
@@ -560,8 +552,7 @@ class OnvifGetStatusPtzCommand extends OnvifHelperCommand {
       abbr: 't',
       valueHelp: 'token',
       mandatory: true,
-      help:
-          'A reference to the MediaProfile where the PTZStatus should be requested.',
+      help: 'A reference to the MediaProfile where the PTZStatus should be requested.',
     );
   }
 
@@ -596,26 +587,22 @@ class OnvifGotoHomePositionPtzCommand extends OnvifHelperCommand {
         abbr: 't',
         valueHelp: 'profile-token',
         mandatory: true,
-        help:
-            'A reference to the MediaProfile where the operation should take place.',
+        help: 'A reference to the MediaProfile where the operation should take place.',
       )
       ..addOption(
         'pan-tilt-x',
         valueHelp: 'double',
-        help:
-            'Pan and tilt speed. The x component corresponds to pan. If omitted in a request, the current (if any) Vector2D movement should not be affected.',
+        help: 'Pan and tilt speed. The x component corresponds to pan. If omitted in a request, the current (if any) Vector2D movement should not be affected.',
       )
       ..addOption(
         'pan-tilt-y',
         valueHelp: 'double',
-        help:
-            'Pan and tilt speed. The y component corresponds to tilt. If omitted in a request, the current (if any) Vector2D movement should not be affected.',
+        help: 'Pan and tilt speed. The y component corresponds to tilt. If omitted in a request, the current (if any) Vector2D movement should not be affected.',
       )
       ..addOption(
         'zoom',
         valueHelp: 'double',
-        help:
-            'A zoom speed. If omitted in a request, the current (if any) Zoom movement should not be affected.',
+        help: 'A zoom speed. If omitted in a request, the current (if any) Zoom movement should not be affected.',
       );
   }
 
@@ -666,8 +653,7 @@ class OnvifGotoPresetPtzCommand extends OnvifHelperCommand {
         abbr: 't',
         valueHelp: 'profile-token',
         mandatory: true,
-        help:
-            'A reference to the MediaProfile where the operation should take place.',
+        help: 'A reference to the MediaProfile where the operation should take place.',
       )
       ..addOption(
         'preset-token',
@@ -678,20 +664,17 @@ class OnvifGotoPresetPtzCommand extends OnvifHelperCommand {
       ..addOption(
         'pan-tilt-x',
         valueHelp: 'double',
-        help:
-            'Pan and tilt speed. The x component corresponds to pan. If omitted in a request, the current (if any) Vector2D movement should not be affected.',
+        help: 'Pan and tilt speed. The x component corresponds to pan. If omitted in a request, the current (if any) Vector2D movement should not be affected.',
       )
       ..addOption(
         'pan-tilt-y',
         valueHelp: 'double',
-        help:
-            'Pan and tilt speed. The y component corresponds to tilt. If omitted in a request, the current (if any) Vector2D movement should not be affected.',
+        help: 'Pan and tilt speed. The y component corresponds to tilt. If omitted in a request, the current (if any) Vector2D movement should not be affected.',
       )
       ..addOption(
         'zoom',
         valueHelp: 'double',
-        help:
-            'A zoom speed. If omitted in a request, the current (if any) Zoom movement should not be affected.',
+        help: 'A zoom speed. If omitted in a request, the current (if any) Zoom movement should not be affected.',
       );
   }
 
@@ -746,29 +729,25 @@ class OnvifRelativeMovePtzCommand extends OnvifHelperCommand {
         abbr: 't',
         valueHelp: 'token',
         mandatory: true,
-        help:
-            'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
+        help: 'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
       )
       ..addOption(
         'translation-x',
         valueHelp: 'double',
         mandatory: true,
-        help:
-            'Pan and tilt speed. The x component corresponds to pan. If omitted in a request, the current (if any) Vector2D movement should not be affected.',
+        help: 'Pan and tilt speed. The x component corresponds to pan. If omitted in a request, the current (if any) Vector2D movement should not be affected.',
       )
       ..addOption(
         'translation-y',
         valueHelp: 'double',
         mandatory: true,
-        help:
-            'Pan and tilt speed. The y component corresponds to tilt. If omitted in a request, the current (if any) Vector2D movement should not be affected.',
+        help: 'Pan and tilt speed. The y component corresponds to tilt. If omitted in a request, the current (if any) Vector2D movement should not be affected.',
       )
       ..addOption(
         'translation-zoom',
         valueHelp: 'double',
         mandatory: true,
-        help:
-            'A zoom speed. If omitted in a request, the current (if any) Zoom movement should not be affected.',
+        help: 'A zoom speed. If omitted in a request, the current (if any) Zoom movement should not be affected.',
       );
   }
 
@@ -814,8 +793,7 @@ class OnvifRemovePresetPtzCommand extends OnvifHelperCommand {
         abbr: 't',
         valueHelp: 'profile-token',
         mandatory: true,
-        help:
-            'A reference to the MediaProfile where the operation should take place.',
+        help: 'A reference to the MediaProfile where the operation should take place.',
       )
       ..addOption(
         'preset-token',
@@ -901,8 +879,7 @@ class OnvifSetPresetPtzCommand extends OnvifHelperCommand {
         abbr: 't',
         valueHelp: 'profile-token',
         mandatory: true,
-        help:
-            'A reference to the MediaProfile where the operation should take place.',
+        help: 'A reference to the MediaProfile where the operation should take place.',
       )
       ..addOption(
         'preset-token',
@@ -954,20 +931,17 @@ class OnvifStopPtzCommand extends OnvifHelperCommand {
         abbr: 't',
         valueHelp: 'token',
         mandatory: true,
-        help:
-            'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
+        help: 'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
       )
       ..addFlag(
         'pan-tilt',
         defaultsTo: true,
-        help:
-            'Set true when we want to stop ongoing pan and tilt movements.If Vector2D arguments are not present, this command stops these movements.',
+        help: 'Set true when we want to stop ongoing pan and tilt movements.If Vector2D arguments are not present, this command stops these movements.',
       )
       ..addFlag(
         'zoom',
         defaultsTo: true,
-        help:
-            'Set true when we want to stop ongoing zoom movement.If Zoom arguments are not present, this command stops ongoing zoom movement.',
+        help: 'Set true when we want to stop ongoing zoom movement.If Zoom arguments are not present, this command stops ongoing zoom movement.',
       );
   }
 
@@ -1003,8 +977,7 @@ class OnvifMovePtzCommand extends OnvifHelperCommand {
         abbr: 't',
         valueHelp: 'token',
         mandatory: true,
-        help:
-            'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
+        help: 'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
       )
       ..addOption(
         'x',
@@ -1053,8 +1026,7 @@ class OnvifMoveDownPtzCommand extends OnvifHelperCommand {
         abbr: 't',
         valueHelp: 'token',
         mandatory: true,
-        help:
-            'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
+        help: 'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
       )
       ..addOption(
         'step',
@@ -1095,8 +1067,7 @@ class OnvifMoveLeftPtzCommand extends OnvifHelperCommand {
         abbr: 't',
         valueHelp: 'token',
         mandatory: true,
-        help:
-            'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
+        help: 'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
       )
       ..addOption(
         'step',
@@ -1137,8 +1108,7 @@ class OnvifMoveRightPtzCommand extends OnvifHelperCommand {
         abbr: 't',
         valueHelp: 'token',
         mandatory: true,
-        help:
-            'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
+        help: 'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
       )
       ..addOption(
         'step',
@@ -1180,8 +1150,7 @@ class OnvifMoveUpPtzCommand extends OnvifHelperCommand {
         abbr: 't',
         valueHelp: 'token',
         mandatory: true,
-        help:
-            'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
+        help: 'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
       )
       ..addOption(
         'step',
@@ -1222,8 +1191,7 @@ class OnvifZoomPtzCommand extends OnvifHelperCommand {
         abbr: 't',
         valueHelp: 'token',
         mandatory: true,
-        help:
-            'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
+        help: 'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
       )
       ..addOption(
         'zoom',
@@ -1263,8 +1231,7 @@ class OnvifZoomInPtzCommand extends OnvifHelperCommand {
         abbr: 't',
         valueHelp: 'token',
         mandatory: true,
-        help:
-            'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
+        help: 'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
       )
       ..addOption(
         'step',
@@ -1305,8 +1272,7 @@ class OnvifZoomOutPtzCommand extends OnvifHelperCommand {
         abbr: 't',
         valueHelp: 'token',
         mandatory: true,
-        help:
-            'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
+        help: 'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
       )
       ..addOption(
         'step',
@@ -1346,8 +1312,7 @@ class OnvifGetCurrentPresetPtzCommand extends OnvifHelperCommand {
       abbr: 't',
       valueHelp: 'token',
       mandatory: true,
-      help:
-          'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
+      help: 'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
     );
   }
 
@@ -1376,8 +1341,7 @@ class OnvifGetPresetsMapPtzCommand extends OnvifHelperCommand {
       abbr: 't',
       valueHelp: 'token',
       mandatory: true,
-      help:
-          'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
+      help: 'The ProfileToken element indicates the media profile to use and will define the source and dimensions of the snapshot.',
     );
   }
 

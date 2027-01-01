@@ -78,8 +78,7 @@ class OnvifGetReplayUriReplayCommand extends OnvifHelperCommand {
         defaultsTo: 'RTSP',
         valueHelp: 'transport protocol',
         allowed: ['UDP', 'TCP', 'RTSP', 'HTTP'],
-        help:
-            'Defines the network protocol for streaming, either UDP=RTP/UDP, RTSP=RTP/RTSP/TCP or HTTP=RTP/RTSP/HTTP/TCP',
+        help: 'Defines the network protocol for streaming, either UDP=RTP/UDP, RTSP=RTP/RTSP/TCP or HTTP=RTP/RTSP/HTTP/TCP',
       );
   }
 

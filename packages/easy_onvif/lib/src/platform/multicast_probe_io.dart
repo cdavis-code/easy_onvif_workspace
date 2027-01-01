@@ -277,9 +277,9 @@ class MulticastProbeIo with UiLoggy {
 
     for (var index = 0; index < devices; index++) {
       var envelope = Envelope.fromXmlString(
-        Pointer.fromAddress(
-          data.address + index * 8192,
-        ).cast<Utf8>().toDartString(),
+        Pointer.fromAddress(data.address + index * 8192)
+            .cast<Utf8>()
+            .toDartString(),
       );
 
       onvifDevices.addAll(

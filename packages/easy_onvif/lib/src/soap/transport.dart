@@ -17,7 +17,7 @@ class Transport with UiLoggy {
 
   static Duration timeDelta = Duration.zero;
 
-  static final builder = XmlBuilder();
+  static final builder = XmlNodeBuilder();
 
   Transport({
     required this.dio,

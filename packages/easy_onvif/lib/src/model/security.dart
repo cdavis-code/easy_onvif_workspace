@@ -30,7 +30,7 @@ class Security implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'Security',
     String? namespace,
   }) => builder.element(

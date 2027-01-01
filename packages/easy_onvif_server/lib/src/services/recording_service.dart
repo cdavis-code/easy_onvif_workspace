@@ -141,7 +141,7 @@ class RecordingService implements OnvifService {
 
   /// Emits one `RecordingItem` in the shape of the ENP1A14
   /// `GetRecordingsResponse.xml` fixture (single video track).
-  void _writeRecordingItem(XmlBuilder b, RecordingIndex index) {
+  void _writeRecordingItem(XmlNodeBuilder b, RecordingIndex index) {
     b.element(
       'RecordingItem',
       namespaceUri: Xmlns.trc,
@@ -164,7 +164,11 @@ class RecordingService implements OnvifService {
                   namespaceUri: Xmlns.tt,
                   nest: index.sourceToken,
                 );
-                b.element('Name', namespaceUri: Xmlns.tt, nest: index.sourceToken);
+                b.element(
+                  'Name',
+                  namespaceUri: Xmlns.tt,
+                  nest: index.sourceToken,
+                );
                 b.element('Location', namespaceUri: Xmlns.tt, nest: 'Location');
                 b.element(
                   'Description',
@@ -203,7 +207,11 @@ class RecordingService implements OnvifService {
                   'Configuration',
                   namespaceUri: Xmlns.tt,
                   nest: () {
-                    b.element('TrackType', namespaceUri: Xmlns.tt, nest: 'Video');
+                    b.element(
+                      'TrackType',
+                      namespaceUri: Xmlns.tt,
+                      nest: 'Video',
+                    );
                     b.element(
                       'Description',
                       namespaceUri: Xmlns.tt,
@@ -301,7 +309,11 @@ class RecordingService implements OnvifService {
               'JobItem',
               namespaceUri: Xmlns.trc,
               nest: () {
-                b.element('JobToken', namespaceUri: Xmlns.tt, nest: job.jobToken);
+                b.element(
+                  'JobToken',
+                  namespaceUri: Xmlns.tt,
+                  nest: job.jobToken,
+                );
                 _writeJobConfiguration(b, job, 'JobConfiguration', Xmlns.tt);
               },
             );
@@ -402,7 +414,7 @@ class RecordingService implements OnvifService {
   // ── Helpers ──────────────────────────────────────────────────────────────
 
   void _writeJobConfiguration(
-    XmlBuilder b,
+    XmlNodeBuilder b,
     RecordingJob job,
     String element,
     String namespace,

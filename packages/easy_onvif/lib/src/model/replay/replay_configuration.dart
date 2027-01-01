@@ -27,7 +27,7 @@ class ReplayConfiguration implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'Configuration',
     String? namespace,
   }) => builder.element(

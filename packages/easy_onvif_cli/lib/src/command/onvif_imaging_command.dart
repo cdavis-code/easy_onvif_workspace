@@ -38,8 +38,7 @@ class OnvifGetCurrentPresetImagingCommand extends OnvifHelperCommand {
       abbr: 't',
       valueHelp: 'token',
       mandatory: true,
-      help:
-          'A reference to the VideoSource where the operation should take place.',
+      help: 'A reference to the VideoSource where the operation should take place.',
     );
   }
 
@@ -75,8 +74,7 @@ class OnvifGetPresetsImagingCommand extends OnvifHelperCommand {
         abbr: 't',
         valueHelp: 'token',
         mandatory: true,
-        help:
-            'A reference to the VideoSource where the operation should take place.',
+        help: 'A reference to the VideoSource where the operation should take place.',
       )
       ..addOption(
         'limit',
@@ -143,8 +141,7 @@ class OnvifGetStatusImagingCommand extends OnvifHelperCommand {
       abbr: 't',
       valueHelp: 'token',
       mandatory: true,
-      help:
-          'Reference token to the VideoSource where the imaging status should be requested.',
+      help: 'Reference token to the VideoSource where the imaging status should be requested.',
     );
   }
 
@@ -187,15 +184,13 @@ class OnvifSetCurrentPresetImagingCommand extends OnvifHelperCommand {
         abbr: 't',
         valueHelp: 'string',
         mandatory: true,
-        help:
-            'A reference to the MediaProfile where the operation should take place.',
+        help: 'A reference to the MediaProfile where the operation should take place.',
       )
       ..addOption(
         'preset-token',
         valueHelp: 'string',
         mandatory: true,
-        help:
-            'Reference token to the Imaging Preset to be applied to the specified Video Source.',
+        help: 'Reference token to the Imaging Preset to be applied to the specified Video Source.',
       );
   }
 

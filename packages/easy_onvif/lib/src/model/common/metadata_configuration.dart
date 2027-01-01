@@ -108,9 +108,9 @@ class MetadataConfiguration {
   factory MetadataConfiguration.fromJson(Map<String, dynamic> json) =>
       _$MetadataConfigurationFromJson(json);
 
-  Map<String, dynamic> toJson() => _$MetadataConfigurationToJson(
-    this,
-  ).convertFieldsToXmlMap(_xmlMappedFields);
+  Map<String, dynamic> toJson() =>
+      _$MetadataConfigurationToJson(this)
+          .convertFieldsToXmlMap(_xmlMappedFields);
 
   @override
   String toString() => json.encode(toJson());

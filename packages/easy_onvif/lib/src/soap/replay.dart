@@ -7,7 +7,7 @@ import 'transport.dart';
 import 'xmlns.dart';
 
 class ReplayRequest {
-  static XmlBuilder get builder => Transport.builder;
+  static XmlNodeBuilder get builder => Transport.builder;
 
   /// XML for the [getReplayConfiguration]
   static XmlDocumentFragment getReplayConfiguration() =>

@@ -27,7 +27,7 @@ class Transport implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'Transport',
     String? namespace = Xmlns.tt,
   }) => builder.element(

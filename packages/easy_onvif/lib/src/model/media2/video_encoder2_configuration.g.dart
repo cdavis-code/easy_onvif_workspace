@@ -11,9 +11,9 @@ VideoEncoder2Configuration _$VideoEncoder2ConfigurationFromJson(
 ) => VideoEncoder2Configuration(
   token: json['@token'] as String,
   name: OnvifUtil.stringMappedFromXml(json['Name'] as Map<String, dynamic>),
-  useCount: OnvifUtil.intMappedFromXml(
-    json['UseCount'] as Map<String, dynamic>,
-  ),
+  useCount: json['UseCount'] == null
+      ? null
+      : OnvifUtil.intMappedFromXml(json['UseCount'] as Map<String, dynamic>),
   govLength: int.parse(json['@GovLength'] as String),
   anchorFrameDistance: OnvifUtil.nullableIntMappedFromXml(
     json['AnchorFrameDistance'] as Map<String, dynamic>?,

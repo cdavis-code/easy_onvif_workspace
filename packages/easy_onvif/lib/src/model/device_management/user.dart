@@ -49,16 +49,19 @@ class User implements XmlSerializable {
       $enumDecode(_$UserLevelEnumMap, OnvifUtil.stringMappedFromXml(value));
 
   @override
-  void buildXml(XmlBuilder builder, {String tag = 'User', String? namespace}) =>
-      builder.element(
-        tag,
-        namespaceUri: namespace,
-        nest: () {
-          username.buildXml(builder, tag: 'Username');
-          password?.buildXml(builder, tag: 'Password');
-          userLevel.code.buildXml(builder, tag: 'UserLevel');
-        },
-      );
+  void buildXml(
+    XmlNodeBuilder builder, {
+    String tag = 'User',
+    String? namespace,
+  }) => builder.element(
+    tag,
+    namespaceUri: namespace,
+    nest: () {
+      username.buildXml(builder, tag: 'Username');
+      password?.buildXml(builder, tag: 'Password');
+      userLevel.code.buildXml(builder, tag: 'UserLevel');
+    },
+  );
 }
 
 @JsonEnum(valueField: 'code')

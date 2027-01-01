@@ -5,7 +5,7 @@ import 'package:easy_onvif/onvif.dart' hide Media;
 import 'package:easy_onvif/shared.dart';
 import 'package:easy_onvif/util.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' as services;
 import 'package:flutter_loggy/flutter_loggy.dart';
 import 'package:loggy/loggy.dart';
@@ -240,9 +240,8 @@ class _MyHomePageState extends State<MyHomePage> with UiLoggy {
   Widget _buildModeToggle() {
     return ToggleButtons(
       isSelected: [_viewMode == ViewMode.snapshot, _viewMode == ViewMode.video],
-      onPressed:
-          (index) =>
-              _setViewMode(index == 0 ? ViewMode.snapshot : ViewMode.video),
+      onPressed: (index) =>
+          _setViewMode(index == 0 ? ViewMode.snapshot : ViewMode.video),
       borderRadius: const BorderRadius.all(Radius.circular(8)),
       selectedBorderColor: Theme.of(context).primaryColor,
       children: const [
@@ -279,39 +278,36 @@ class _MyHomePageState extends State<MyHomePage> with UiLoggy {
             // changes). Image.network + an evict in _update() refetches on
             // every "Get".
             ? Image.network(
-              url,
-              headers: _snapshotHeaders,
-              gaplessPlayback: true,
-              loadingBuilder:
-                  (context, child, progress) =>
-                      progress == null
-                          ? child
-                          : Center(
-                            child: CircularProgressIndicator(
-                              value:
-                                  progress.expectedTotalBytes != null
-                                      ? progress.cumulativeBytesLoaded /
-                                          progress.expectedTotalBytes!
-                                      : null,
-                            ),
-                          ),
-              errorBuilder:
-                  (context, error, stackTrace) => const Icon(Icons.error),
-            )
+                url,
+                headers: _snapshotHeaders,
+                gaplessPlayback: true,
+                loadingBuilder: (context, child, progress) => progress == null
+                    ? child
+                    : Center(
+                        child: CircularProgressIndicator(
+                          value: progress.expectedTotalBytes != null
+                              ? progress.cumulativeBytesLoaded /
+                                    progress.expectedTotalBytes!
+                              : null,
+                        ),
+                      ),
+                errorBuilder: (context, error, stackTrace) =>
+                    const Icon(Icons.error),
+              )
             : const Text('Snapshot not available'),
       ViewMode.video =>
         kIsWeb
             ? WebrtcPlayer(
-              host: '${config['host']}',
-              username: '${config['username']}',
-              password: '${config['password']}',
-            )
+                host: '${config['host']}',
+                username: '${config['username']}',
+                password: '${config['password']}',
+              )
             : (_videoController != null
-                ? Video(
-                  controller: _videoController!,
-                  controls: NoVideoControls,
-                )
-                : const Text('Live video not available')),
+                  ? Video(
+                      controller: _videoController!,
+                      controls: NoVideoControls,
+                    )
+                  : const Text('Live video not available')),
     };
 
     return AnimatedSwitcher(
@@ -335,66 +331,64 @@ class _MyHomePageState extends State<MyHomePage> with UiLoggy {
         actions: [
           IconButton(
             icon: const Icon(Icons.device_hub),
-            onPressed:
-                () => Navigator.of(
-                  context,
-                ).push(MaterialPageRoute(builder: (_) => DevicePage())),
+            onPressed: () =>
+                Navigator.of(context)
+                    .push(MaterialPageRoute(builder: (_) => DevicePage())),
           ),
         ],
       ),
       body: SafeArea(
-        child:
-            connecting
-                ? const Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text('Connecting to camera'),
-                      Padding(
-                        padding: EdgeInsets.all(8.0),
-                        child: CircularProgressIndicator(),
-                      ),
-                    ],
-                  ),
-                )
-                : SingleChildScrollView(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      const Padding(
-                        padding: EdgeInsets.all(8.0),
-                        child: Text('Device Manufacturer:'),
-                      ),
-                      Text(
-                        manufacturer,
-                        style: Theme.of(context).textTheme.headlineSmall,
-                      ),
-                      const Padding(
-                        padding: EdgeInsets.all(8.0),
-                        child: Text('Model:'),
-                      ),
-                      Text(
-                        model,
-                        style: Theme.of(context).textTheme.headlineSmall,
-                      ),
-                      const Padding(
-                        padding: EdgeInsets.all(8.0),
-                        child: Text('Firmware Version:'),
-                      ),
-                      Text(
-                        firmwareVersion,
-                        style: Theme.of(context).textTheme.headlineSmall,
-                      ),
-                      const SizedBox(height: 16),
-                      _buildModeToggle(),
-                      const SizedBox(height: 16),
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(8.0, 0, 8.0, 0),
-                        child: _buildMedia(),
-                      ),
-                    ],
-                  ),
+        child: connecting
+            ? const Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text('Connecting to camera'),
+                    Padding(
+                      padding: EdgeInsets.all(8.0),
+                      child: CircularProgressIndicator(),
+                    ),
+                  ],
                 ),
+              )
+            : SingleChildScrollView(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: <Widget>[
+                    const Padding(
+                      padding: EdgeInsets.all(8.0),
+                      child: Text('Device Manufacturer:'),
+                    ),
+                    Text(
+                      manufacturer,
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+                    const Padding(
+                      padding: EdgeInsets.all(8.0),
+                      child: Text('Model:'),
+                    ),
+                    Text(
+                      model,
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+                    const Padding(
+                      padding: EdgeInsets.all(8.0),
+                      child: Text('Firmware Version:'),
+                    ),
+                    Text(
+                      firmwareVersion,
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+                    const SizedBox(height: 16),
+                    _buildModeToggle(),
+                    const SizedBox(height: 16),
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(8.0, 0, 8.0, 0),
+                      child: _buildMedia(),
+                    ),
+                  ],
+                ),
+              ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _update,

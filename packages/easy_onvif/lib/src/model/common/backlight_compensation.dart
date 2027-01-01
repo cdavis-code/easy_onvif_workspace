@@ -23,9 +23,9 @@ class BacklightCompensation {
   factory BacklightCompensation.fromJson(Map<String, dynamic> json) =>
       _$BacklightCompensationFromJson(json);
 
-  Map<String, dynamic> toJson() => _$BacklightCompensationToJson(
-    this,
-  ).convertFieldsToXmlMap(_xmlMappedFields);
+  Map<String, dynamic> toJson() =>
+      _$BacklightCompensationToJson(this)
+          .convertFieldsToXmlMap(_xmlMappedFields);
 
   @override
   String toString() => json.encode(toJson());

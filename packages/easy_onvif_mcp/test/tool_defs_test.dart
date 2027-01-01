@@ -20,12 +20,12 @@ void main() {
     final tools = buildOnvifTools();
 
     test('matches the generated Dart VM dispatcher exactly', () {
-      final source = File(
-        'lib/src/easy_onvif_mcp_server.mcp.dart',
-      ).readAsStringSync();
-      final generated = RegExp(
-        r"name: '(onvif_[a-z0-9_]+)'",
-      ).allMatches(source).map((m) => m.group(1)!).toSet();
+      final source = File('lib/src/easy_onvif_mcp_server.mcp.dart')
+          .readAsStringSync();
+      final generated = RegExp(r"name: '(onvif_[a-z0-9_]+)'")
+          .allMatches(source)
+          .map((m) => m.group(1)!)
+          .toSet();
       final registry = tools.map((t) => t.name).toSet();
 
       expect(generated, isNotEmpty, reason: 'run build_runner first');

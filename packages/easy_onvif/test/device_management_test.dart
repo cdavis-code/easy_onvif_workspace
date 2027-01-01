@@ -13,9 +13,10 @@ void main() {
         );
 
         expect(
-          GetCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities.device?.xAddr,
+          GetCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              .device
+              ?.xAddr,
           'http://10.201.1.11:80/onvif/Device_service',
         );
       });
@@ -50,9 +51,10 @@ void main() {
         );
 
         expect(
-          GetCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities.device?.xAddr,
+          GetCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              .device
+              ?.xAddr,
           'http://192.168.2.119:10000/onvif/device_service',
         );
       });
@@ -74,9 +76,8 @@ void main() {
         );
 
         expect(
-          GetDiscoveryModeResponse.fromJson(
-            envelope.body.response!,
-          ).discoveryMode,
+          GetDiscoveryModeResponse.fromJson(envelope.body.response!)
+              .discoveryMode,
           'Discoverable',
         );
       });
@@ -87,9 +88,9 @@ void main() {
         );
 
         expect(
-          GetDnsResponse.fromJson(
-            envelope.body.response!,
-          ).dnsInformation.fromDhcp,
+          GetDnsResponse.fromJson(envelope.body.response!)
+              .dnsInformation
+              .fromDhcp,
           false,
         );
       });
@@ -100,9 +101,9 @@ void main() {
         );
 
         expect(
-          GetHostnameResponse.fromJson(
-            envelope.body.response!,
-          ).hostnameInformation.name,
+          GetHostnameResponse.fromJson(envelope.body.response!)
+              .hostnameInformation
+              .name,
           'LAPTOP-3NFBA69L',
         );
       });
@@ -113,9 +114,9 @@ void main() {
         );
 
         expect(
-          GetNetworkProtocolsResponse.fromJson(
-            envelope.body.response!,
-          ).networkProtocols.isNotEmpty,
+          GetNetworkProtocolsResponse.fromJson(envelope.body.response!)
+              .networkProtocols
+              .isNotEmpty,
           true,
         );
       });
@@ -126,9 +127,9 @@ void main() {
         );
 
         expect(
-          GetNtpResponse.fromJson(
-            envelope.body.response!,
-          ).ntpInformation.fromDhcp,
+          GetNtpResponse.fromJson(envelope.body.response!)
+              .ntpInformation
+              .fromDhcp,
           false,
         );
       });
@@ -139,9 +140,10 @@ void main() {
         );
 
         expect(
-          GetServiceCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities.security!.dot1x,
+          GetServiceCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              .security!
+              .dot1x,
           true,
         );
       });
@@ -152,9 +154,9 @@ void main() {
         );
 
         expect(
-          GetServicesResponse.fromJson(
-            envelope.body.response!,
-          ).services.isNotEmpty,
+          GetServicesResponse.fromJson(envelope.body.response!)
+              .services
+              .isNotEmpty,
           true,
         );
       });
@@ -165,9 +167,9 @@ void main() {
         );
 
         expect(
-          GetSystemDateAndTimeResponse.fromJson(
-            envelope.body.response!,
-          ).systemDateAndTime.dateTimeType,
+          GetSystemDateAndTimeResponse.fromJson(envelope.body.response!)
+              .systemDateAndTime
+              .dateTimeType,
           'NTP',
         );
       });
@@ -178,9 +180,8 @@ void main() {
         );
 
         expect(
-          GetSystemUrisResponse.fromJson(
-            envelope.body.response!,
-          ).supportInfoUri,
+          GetSystemUrisResponse.fromJson(envelope.body.response!)
+              .supportInfoUri,
           'http://192.168.2.119:10000/SupportInfo',
         );
       });
@@ -226,9 +227,10 @@ void main() {
         );
 
         expect(
-          GetCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities.device?.xAddr,
+          GetCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              .device
+              ?.xAddr,
           'http://192.168.1.182/onvif/device_service',
         );
       });
@@ -250,9 +252,8 @@ void main() {
         );
 
         expect(
-          GetDiscoveryModeResponse.fromJson(
-            envelope.body.response!,
-          ).discoveryMode,
+          GetDiscoveryModeResponse.fromJson(envelope.body.response!)
+              .discoveryMode,
           'Discoverable',
         );
       });
@@ -263,9 +264,9 @@ void main() {
         );
 
         expect(
-          GetDnsResponse.fromJson(
-            envelope.body.response!,
-          ).dnsInformation.fromDhcp,
+          GetDnsResponse.fromJson(envelope.body.response!)
+              .dnsInformation
+              .fromDhcp,
           false,
         );
       });
@@ -276,9 +277,9 @@ void main() {
         );
 
         expect(
-          GetHostnameResponse.fromJson(
-            envelope.body.response!,
-          ).hostnameInformation.name,
+          GetHostnameResponse.fromJson(envelope.body.response!)
+              .hostnameInformation
+              .name,
           'localhost',
         );
       });
@@ -289,9 +290,9 @@ void main() {
         );
 
         expect(
-          GetNetworkProtocolsResponse.fromJson(
-            envelope.body.response!,
-          ).networkProtocols.isNotEmpty,
+          GetNetworkProtocolsResponse.fromJson(envelope.body.response!)
+              .networkProtocols
+              .isNotEmpty,
           true,
         );
       });
@@ -302,9 +303,9 @@ void main() {
         );
 
         expect(
-          GetNtpResponse.fromJson(
-            envelope.body.response!,
-          ).ntpInformation.fromDhcp,
+          GetNtpResponse.fromJson(envelope.body.response!)
+              .ntpInformation
+              .fromDhcp,
           false,
         );
       });
@@ -315,9 +316,10 @@ void main() {
         );
 
         expect(
-          GetServiceCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities.security!.tls1_2,
+          GetServiceCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              .security!
+              .tls1_2,
           true,
         );
       });
@@ -328,9 +330,9 @@ void main() {
         );
 
         expect(
-          GetServicesResponse.fromJson(
-            envelope.body.response!,
-          ).services.isNotEmpty,
+          GetServicesResponse.fromJson(envelope.body.response!)
+              .services
+              .isNotEmpty,
           true,
         );
       });
@@ -341,9 +343,9 @@ void main() {
         );
 
         expect(
-          GetSystemDateAndTimeResponse.fromJson(
-            envelope.body.response!,
-          ).systemDateAndTime.dateTimeType,
+          GetSystemDateAndTimeResponse.fromJson(envelope.body.response!)
+              .systemDateAndTime
+              .dateTimeType,
           'Manual',
         );
       });
@@ -354,9 +356,8 @@ void main() {
         );
 
         expect(
-          GetSystemUrisResponse.fromJson(
-            envelope.body.response!,
-          ).supportInfoUri,
+          GetSystemUrisResponse.fromJson(envelope.body.response!)
+              .supportInfoUri,
           null,
         );
       });
@@ -402,9 +403,10 @@ void main() {
         );
 
         expect(
-          GetCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities.device?.xAddr,
+          GetCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              .device
+              ?.xAddr,
           'http://192.168.1.33:80/onvif/device_service',
         );
       });
@@ -426,9 +428,8 @@ void main() {
         );
 
         expect(
-          GetDiscoveryModeResponse.fromJson(
-            envelope.body.response!,
-          ).discoveryMode,
+          GetDiscoveryModeResponse.fromJson(envelope.body.response!)
+              .discoveryMode,
           'Discoverable',
         );
       });
@@ -439,9 +440,9 @@ void main() {
         );
 
         expect(
-          GetDnsResponse.fromJson(
-            envelope.body.response!,
-          ).dnsInformation.fromDhcp,
+          GetDnsResponse.fromJson(envelope.body.response!)
+              .dnsInformation
+              .fromDhcp,
           false,
         );
       });
@@ -452,9 +453,9 @@ void main() {
         );
 
         expect(
-          GetHostnameResponse.fromJson(
-            envelope.body.response!,
-          ).hostnameInformation.name,
+          GetHostnameResponse.fromJson(envelope.body.response!)
+              .hostnameInformation
+              .name,
           'DCS-6511',
         );
       });
@@ -465,9 +466,9 @@ void main() {
         );
 
         expect(
-          GetNetworkProtocolsResponse.fromJson(
-            envelope.body.response!,
-          ).networkProtocols.isNotEmpty,
+          GetNetworkProtocolsResponse.fromJson(envelope.body.response!)
+              .networkProtocols
+              .isNotEmpty,
           true,
         );
       });
@@ -478,9 +479,9 @@ void main() {
         );
 
         expect(
-          GetNtpResponse.fromJson(
-            envelope.body.response!,
-          ).ntpInformation.fromDhcp,
+          GetNtpResponse.fromJson(envelope.body.response!)
+              .ntpInformation
+              .fromDhcp,
           false,
         );
       });
@@ -491,9 +492,9 @@ void main() {
         );
 
         expect(
-          GetSystemDateAndTimeResponse.fromJson(
-            envelope.body.response!,
-          ).systemDateAndTime.dateTimeType,
+          GetSystemDateAndTimeResponse.fromJson(envelope.body.response!)
+              .systemDateAndTime
+              .dateTimeType,
           'NTP',
         );
       });
@@ -550,9 +551,10 @@ void main() {
         );
 
         expect(
-          GetCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities.device?.xAddr,
+          GetCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              .device
+              ?.xAddr,
           'http://192.168.1.127:80/onvif/device_service',
         );
       });
@@ -574,9 +576,8 @@ void main() {
         );
 
         expect(
-          GetDiscoveryModeResponse.fromJson(
-            envelope.body.response!,
-          ).discoveryMode,
+          GetDiscoveryModeResponse.fromJson(envelope.body.response!)
+              .discoveryMode,
           'Discoverable',
         );
       });
@@ -587,9 +588,9 @@ void main() {
         );
 
         expect(
-          GetDnsResponse.fromJson(
-            envelope.body.response!,
-          ).dnsInformation.fromDhcp,
+          GetDnsResponse.fromJson(envelope.body.response!)
+              .dnsInformation
+              .fromDhcp,
           false,
         );
       });
@@ -600,9 +601,9 @@ void main() {
         );
 
         expect(
-          GetHostnameResponse.fromJson(
-            envelope.body.response!,
-          ).hostnameInformation.name,
+          GetHostnameResponse.fromJson(envelope.body.response!)
+              .hostnameInformation
+              .name,
           'IPC',
         );
       });
@@ -613,9 +614,9 @@ void main() {
         );
 
         expect(
-          GetNetworkProtocolsResponse.fromJson(
-            envelope.body.response!,
-          ).networkProtocols.isNotEmpty,
+          GetNetworkProtocolsResponse.fromJson(envelope.body.response!)
+              .networkProtocols
+              .isNotEmpty,
           true,
         );
       });
@@ -626,9 +627,9 @@ void main() {
         );
 
         expect(
-          GetNtpResponse.fromJson(
-            envelope.body.response!,
-          ).ntpInformation.fromDhcp,
+          GetNtpResponse.fromJson(envelope.body.response!)
+              .ntpInformation
+              .fromDhcp,
           false,
         );
       });
@@ -639,9 +640,10 @@ void main() {
         );
 
         expect(
-          GetServiceCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities.system!.discoveryBye,
+          GetServiceCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              .system!
+              .discoveryBye,
           true,
         );
       });
@@ -652,9 +654,9 @@ void main() {
         );
 
         expect(
-          GetServicesResponse.fromJson(
-            envelope.body.response!,
-          ).services.isNotEmpty,
+          GetServicesResponse.fromJson(envelope.body.response!)
+              .services
+              .isNotEmpty,
           true,
         );
       });
@@ -665,9 +667,9 @@ void main() {
         );
 
         expect(
-          GetSystemDateAndTimeResponse.fromJson(
-            envelope.body.response!,
-          ).systemDateAndTime.dateTimeType,
+          GetSystemDateAndTimeResponse.fromJson(envelope.body.response!)
+              .systemDateAndTime
+              .dateTimeType,
           'Manual',
         );
       });
@@ -724,9 +726,10 @@ void main() {
         );
 
         expect(
-          GetCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities.device?.xAddr,
+          GetCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              .device
+              ?.xAddr,
           'http://10.200.1.2/onvif/device_service',
         );
       });
@@ -748,9 +751,8 @@ void main() {
         );
 
         expect(
-          GetDiscoveryModeResponse.fromJson(
-            envelope.body.response!,
-          ).discoveryMode,
+          GetDiscoveryModeResponse.fromJson(envelope.body.response!)
+              .discoveryMode,
           'Discoverable',
         );
       });
@@ -761,9 +763,9 @@ void main() {
         );
 
         expect(
-          GetDnsResponse.fromJson(
-            envelope.body.response!,
-          ).dnsInformation.fromDhcp,
+          GetDnsResponse.fromJson(envelope.body.response!)
+              .dnsInformation
+              .fromDhcp,
           false,
         );
       });
@@ -774,9 +776,9 @@ void main() {
         );
 
         expect(
-          GetHostnameResponse.fromJson(
-            envelope.body.response!,
-          ).hostnameInformation.name,
+          GetHostnameResponse.fromJson(envelope.body.response!)
+              .hostnameInformation
+              .name,
           'IPCAM',
         );
       });
@@ -787,9 +789,9 @@ void main() {
         );
 
         expect(
-          GetNetworkProtocolsResponse.fromJson(
-            envelope.body.response!,
-          ).networkProtocols.isNotEmpty,
+          GetNetworkProtocolsResponse.fromJson(envelope.body.response!)
+              .networkProtocols
+              .isNotEmpty,
           true,
         );
       });
@@ -800,9 +802,9 @@ void main() {
         );
 
         expect(
-          GetNtpResponse.fromJson(
-            envelope.body.response!,
-          ).ntpInformation.fromDhcp,
+          GetNtpResponse.fromJson(envelope.body.response!)
+              .ntpInformation
+              .fromDhcp,
           false,
         );
       });
@@ -813,9 +815,10 @@ void main() {
         );
 
         expect(
-          GetServiceCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities.system!.discoveryBye,
+          GetServiceCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              .system!
+              .discoveryBye,
           true,
         );
       });
@@ -826,9 +829,9 @@ void main() {
         );
 
         expect(
-          GetServicesResponse.fromJson(
-            envelope.body.response!,
-          ).services.isNotEmpty,
+          GetServicesResponse.fromJson(envelope.body.response!)
+              .services
+              .isNotEmpty,
           true,
         );
       });
@@ -839,9 +842,9 @@ void main() {
         );
 
         expect(
-          GetSystemDateAndTimeResponse.fromJson(
-            envelope.body.response!,
-          ).systemDateAndTime.dateTimeType,
+          GetSystemDateAndTimeResponse.fromJson(envelope.body.response!)
+              .systemDateAndTime
+              .dateTimeType,
           'Manual',
         );
       });
@@ -852,9 +855,9 @@ void main() {
         );
 
         expect(
-          GetSystemLogResponse.fromJson(
-            envelope.body.response!,
-          ).systemLog.string,
+          GetSystemLogResponse.fromJson(envelope.body.response!)
+              .systemLog
+              .string,
           'Test System Log',
         );
       });
@@ -911,9 +914,10 @@ void main() {
         );
 
         expect(
-          GetCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities.device?.xAddr,
+          GetCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              .device
+              ?.xAddr,
           'http://162.191.54.181:80/onvif/device_service',
         );
       });
@@ -934,9 +938,8 @@ void main() {
         );
 
         expect(
-          GetDiscoveryModeResponse.fromJson(
-            envelope.body.response!,
-          ).discoveryMode,
+          GetDiscoveryModeResponse.fromJson(envelope.body.response!)
+              .discoveryMode,
           'Discoverable',
         );
       });
@@ -947,9 +950,9 @@ void main() {
         );
 
         expect(
-          GetDnsResponse.fromJson(
-            envelope.body.response!,
-          ).dnsInformation.fromDhcp,
+          GetDnsResponse.fromJson(envelope.body.response!)
+              .dnsInformation
+              .fromDhcp,
           false,
         );
       });
@@ -960,9 +963,9 @@ void main() {
         );
 
         expect(
-          GetHostnameResponse.fromJson(
-            envelope.body.response!,
-          ).hostnameInformation.name,
+          GetHostnameResponse.fromJson(envelope.body.response!)
+              .hostnameInformation
+              .name,
           'IPC',
         );
       });
@@ -973,9 +976,9 @@ void main() {
         );
 
         expect(
-          GetNetworkProtocolsResponse.fromJson(
-            envelope.body.response!,
-          ).networkProtocols.isNotEmpty,
+          GetNetworkProtocolsResponse.fromJson(envelope.body.response!)
+              .networkProtocols
+              .isNotEmpty,
           true,
         );
       });
@@ -986,9 +989,9 @@ void main() {
         );
 
         expect(
-          GetNtpResponse.fromJson(
-            envelope.body.response!,
-          ).ntpInformation.fromDhcp,
+          GetNtpResponse.fromJson(envelope.body.response!)
+              .ntpInformation
+              .fromDhcp,
           false,
         );
       });
@@ -999,9 +1002,10 @@ void main() {
         );
 
         expect(
-          GetServiceCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities.system!.discoveryBye,
+          GetServiceCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              .system!
+              .discoveryBye,
           true,
         );
       });
@@ -1012,9 +1016,9 @@ void main() {
         );
 
         expect(
-          GetServicesResponse.fromJson(
-            envelope.body.response!,
-          ).services.isNotEmpty,
+          GetServicesResponse.fromJson(envelope.body.response!)
+              .services
+              .isNotEmpty,
           true,
         );
       });
@@ -1025,9 +1029,9 @@ void main() {
         );
 
         expect(
-          GetSystemDateAndTimeResponse.fromJson(
-            envelope.body.response!,
-          ).systemDateAndTime.dateTimeType,
+          GetSystemDateAndTimeResponse.fromJson(envelope.body.response!)
+              .systemDateAndTime
+              .dateTimeType,
           'Manual',
         );
       });
@@ -1038,9 +1042,10 @@ void main() {
         );
 
         expect(
-          GetSystemLogResponse.fromJson(
-            envelope.body.response!,
-          ).systemLog.binary?.include,
+          GetSystemLogResponse.fromJson(envelope.body.response!)
+              .systemLog
+              .binary
+              ?.include,
           isNotNull,
         );
       });
@@ -1062,9 +1067,11 @@ void main() {
         );
 
         expect(
-          GetSystemSupportInformationResponse.fromJson(
-            envelope.body.response!,
-          ).supportInformation?.binary?.include?.href,
+          GetSystemSupportInformationResponse.fromJson(envelope.body.response!)
+              .supportInformation
+              ?.binary
+              ?.include
+              ?.href,
           '<http://tempuri.org/0/log.tgz>',
         );
       });
@@ -1099,9 +1106,10 @@ void main() {
         );
 
         expect(
-          GetCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities.device?.xAddr,
+          GetCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              .device
+              ?.xAddr,
           'http://192.168.15.40:8999/onvif/device_service',
         );
       });
@@ -1122,9 +1130,8 @@ void main() {
         );
 
         expect(
-          GetDiscoveryModeResponse.fromJson(
-            envelope.body.response!,
-          ).discoveryMode,
+          GetDiscoveryModeResponse.fromJson(envelope.body.response!)
+              .discoveryMode,
           'Discoverable',
         );
       });
@@ -1135,9 +1142,9 @@ void main() {
         );
 
         expect(
-          GetDnsResponse.fromJson(
-            envelope.body.response!,
-          ).dnsInformation.fromDhcp,
+          GetDnsResponse.fromJson(envelope.body.response!)
+              .dnsInformation
+              .fromDhcp,
           false,
         );
       });
@@ -1148,9 +1155,9 @@ void main() {
         );
 
         expect(
-          GetHostnameResponse.fromJson(
-            envelope.body.response!,
-          ).hostnameInformation.name,
+          GetHostnameResponse.fromJson(envelope.body.response!)
+              .hostnameInformation
+              .name,
           null,
         );
       });
@@ -1161,9 +1168,9 @@ void main() {
         );
 
         expect(
-          GetNetworkProtocolsResponse.fromJson(
-            envelope.body.response!,
-          ).networkProtocols.isNotEmpty,
+          GetNetworkProtocolsResponse.fromJson(envelope.body.response!)
+              .networkProtocols
+              .isNotEmpty,
           true,
         );
       });
@@ -1174,9 +1181,9 @@ void main() {
         );
 
         expect(
-          GetNtpResponse.fromJson(
-            envelope.body.response!,
-          ).ntpInformation.fromDhcp,
+          GetNtpResponse.fromJson(envelope.body.response!)
+              .ntpInformation
+              .fromDhcp,
           false,
         );
       });
@@ -1187,9 +1194,10 @@ void main() {
         );
 
         expect(
-          GetServiceCapabilitiesResponse.fromJson(
-            envelope.body.response!,
-          ).capabilities.system!.discoveryBye,
+          GetServiceCapabilitiesResponse.fromJson(envelope.body.response!)
+              .capabilities
+              .system!
+              .discoveryBye,
           true,
         );
       });
@@ -1200,9 +1208,9 @@ void main() {
         );
 
         expect(
-          GetServicesResponse.fromJson(
-            envelope.body.response!,
-          ).services.isNotEmpty,
+          GetServicesResponse.fromJson(envelope.body.response!)
+              .services
+              .isNotEmpty,
           true,
         );
       });
@@ -1213,9 +1221,9 @@ void main() {
         );
 
         expect(
-          GetSystemDateAndTimeResponse.fromJson(
-            envelope.body.response!,
-          ).systemDateAndTime.dateTimeType,
+          GetSystemDateAndTimeResponse.fromJson(envelope.body.response!)
+              .systemDateAndTime
+              .dateTimeType,
           'Manual',
         );
       });
@@ -1250,9 +1258,8 @@ void main() {
         );
 
         expect(
-          GetSystemSupportInformationResponse.fromJson(
-            envelope.body.response!,
-          ).supportInformation,
+          GetSystemSupportInformationResponse.fromJson(envelope.body.response!)
+              .supportInformation,
           null,
         );
       });

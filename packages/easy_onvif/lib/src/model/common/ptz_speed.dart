@@ -28,7 +28,7 @@ class PtzSpeed implements XmlSerializable {
 
   @override
   void buildXml(
-    XmlBuilder builder, {
+    XmlNodeBuilder builder, {
     String tag = 'PtzSpeed',
     String? namespace = Xmlns.tt,
   }) => builder.element(

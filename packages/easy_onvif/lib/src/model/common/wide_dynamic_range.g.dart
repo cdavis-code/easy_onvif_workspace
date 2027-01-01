@@ -9,9 +9,11 @@ part of 'wide_dynamic_range.dart';
 WideDynamicRange _$WideDynamicRangeFromJson(Map<String, dynamic> json) =>
     WideDynamicRange(
       mode: OnvifUtil.stringMappedFromXml(json['Mode'] as Map<String, dynamic>),
-      level: OnvifUtil.doubleMappedFromXml(
-        json['Level'] as Map<String, dynamic>,
-      ),
+      level: json['Level'] == null
+          ? null
+          : OnvifUtil.doubleMappedFromXml(
+              json['Level'] as Map<String, dynamic>,
+            ),
     );
 
 Map<String, dynamic> _$WideDynamicRangeToJson(WideDynamicRange instance) =>
