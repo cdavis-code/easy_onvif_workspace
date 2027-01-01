@@ -114,9 +114,13 @@ jobs:
       - name: Set up Dart
         uses: dart-lang/setup-dart@v1
 
+      # `pub get` also resolves every workspace package's own `example/`
+      # folder, and packages/easy_onvif/example is a Flutter app - resolving
+      # it here would drag the Flutter SDK into a Dart-only job. Publish
+      # validation is unaffected (pub never resolves examples on publish).
       - name: Install dependencies
         working-directory: ${{ matrix.package.dir }}
-        run: dart pub get
+        run: dart pub get --no-example
 
       - name: Publish - dry run
         working-directory: ${{ matrix.package.dir }}
